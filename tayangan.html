@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10634D">
+<title>UMKM Sarijadi dan Sukarasa · Statistika Big Data 2026</title>
+<style>:root{--ink:#162729;--brand:#10634D;--paper:#fcfcf8;--dark:color-mix(in srgb,var(--brand) 64%,#081e27);--tint:color-mix(in srgb,var(--brand) 10%,var(--paper));--soft:color-mix(in srgb,var(--brand) 25%,var(--paper));--gray:#47595c;--hair:#cdd7d2;--pad:5.4vw;font-size:clamp(15px,min(1.5vw,2.68vh),36px);font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,blockquote{margin:0}
+body{line-height:1.38}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;padding:0;cursor:pointer;border:0;background:none}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #e48628;outline-offset:4px}
+h1:focus,h2:focus{outline:none}
+a{color:var(--brand);font-weight:650;text-underline-offset:.22em}
+a:hover{color:var(--ink)}
+[hidden]{display:none!important}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:3.2rem minmax(0,1fr) 3.5rem;transition:background-color .35s}
+header,footer,.control,#points,.plain,.spread,.choose,.answers,.links,.figure{display:flex;align-items:center}
+header,footer{padding:0 var(--pad);justify-content:space-between;gap:1rem;font-size:.82rem;line-height:1;z-index:2}
+header{border-bottom:1px solid var(--hair);font-weight:600}
+#subject{display:flex;align-items:center;gap:1.1em;white-space:nowrap;text-align:center}
+#subject span{color:var(--brand);font-weight:700}
+.plain{gap:.65em;min-height:42px;white-space:nowrap}
+.plain:hover{opacity:.75}
+.hamb{display:inline-block;width:1.25em;height:.83em;border-block:2px solid currentColor;position:relative}
+.hamb:before{content:'';position:absolute;top:50%;left:0;right:0;border-top:2px solid currentColor;transform:translateY(-50%)}
+.expand{width:1em;height:1em;border:2px solid currentColor;clip-path:polygon(0 0,36% 0,36% 36%,64% 36%,64% 0,100% 0,100% 36%,64% 36%,64% 64%,100% 64%,100% 100%,64% 100%,64% 64%,36% 64%,36% 100%,0 100%,0 64%,36% 64%,36% 36%,0 36%)}
+footer{border-top:1px solid var(--hair);font-weight:500}
+.series{word-spacing:.11em}
+#star{vertical-align:middle;width:2.16rem;margin-right:.7rem;transition:transform .74s cubic-bezier(.25,.7,.15,1.18)}
+.game #detail h3,.readout{transform-origin:0 50%}
+@media(min-width:920px) and (min-aspect-ratio: 3/2){
+ .p7 .headline{position:relative;padding-right:9rem}
+ .p7 .headline:after{content:"";position:absolute;right:0;top:-.92rem;width:8.5rem;height:8.5rem;background:url('gambar/kuis.png') center/contain no-repeat;pointer-events:none}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .route button b,.answers button,.game .link,.hero button,.matrix button{transition:transform .22s,background-color .22s,color .22s}
+ .route button:hover b,.answers button:enabled:hover,.game .link:hover,.hero button:hover,.matrix button:hover{transform:translateY(-3px)}
+ .route button:active b,.answers button:active,.game .link:active,.hero button:active,.matrix button:active{transform:scale(.97)}
+}
+.control{gap:1rem}
+.control button{height:2.3rem;width:2.3rem;min-width:36px;min-height:36px;display:grid;place-items:center;border:1px solid var(--hair);font-size:1.5rem;border-radius:50%;transition:background .2s}
+.control button:enabled:hover,#next{background:var(--dark);color:white;border-color:var(--dark)}
+#next:hover{background:var(--brand)}
+.control button:disabled{opacity:.32}
+#points{gap:0}
+#points button{display:grid;place-items:center;padding:.8rem .15rem}
+#points span{height:5px;width:2.55rem;background:var(--hair);transition:background .2s,transform .25s}
+#points button[aria-current] span,#points button:hover span{background:var(--brand);transform:scaleY(1.7)}
+.page{min-width:0;position:relative;display:flex;flex-direction:column;overflow:auto;padding:2.05rem var(--pad) 1.6rem;gap:1.8rem}
+.page:not(.refresh)>*{animation:rise .4s ease-out both}
+.page.refresh aside,.page.refresh .flowDetail{animation:rise .28s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.kicker{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--brand);font-weight:750;line-height:1.25}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.04em;color:var(--dark);text-wrap:balance}
+h1{font-size:3.65rem;line-height:1.03;letter-spacing:-.052em}
+h2{font-size:2.42rem;margin:.43rem 0 .5rem}
+h3{font-size:1.3rem}
+.headline>p{font-size:1.08rem;color:var(--gray);max-width:80em;text-wrap:pretty}
+.p0{padding:0;overflow:auto;display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;height:100%;min-height:0;background:var(--dark);color:white}
+.front{padding:1rem 2rem 1rem var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:start;gap:1.05rem}
+.hero img{display:block;width:100%;height:100%;position:absolute;inset:0 0 0 auto;max-width:50%;object-fit:cover;object-position:center}
+.hero .kicker,.hero h1,.dark h2,.dark .kicker,.dark h3{color:white}
+.hero .kicker{color:var(--tint)}
+.intro{font-size:1.11rem;max-width:25em;text-wrap:pretty}
+.names{display:grid;gap:.12em;margin-top:.6rem;font-weight:600}
+.names span{font-weight:400;color:var(--tint)}
+.mentor{font-size:.83rem;line-height:1.45;color:var(--tint)}
+.mentor b{font-weight:600;color:white}
+.pair,.flowDetail{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);align-items:center;gap:4.3rem;flex:1}
+.pair>div,.pair>aside,.flowDetail>div{min-width:0}
+aside,.flowDetail>div:nth-child(2){border-left:1px solid var(--hair);padding-left:2.8rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.92rem}
+aside p,.flowDetail p{font-size:1.09rem;line-height:1.38;text-wrap:pretty}
+.readout,.figure>div{font-size:3.95rem;font-weight:700;line-height:1;letter-spacing:-.061em;color:var(--brand)}
+.unit{font-size:1.19rem;color:var(--dark);font-weight:650;line-height:1.23;margin-top:-.4rem}
+.note,.hint{font-size:.9rem;color:var(--gray);line-height:1.4}
+.hint{margin-top:.8rem}
+.chart{display:grid;margin-top:.72rem;border-top:1px solid var(--hair)}
+.bar{display:grid;position:relative;grid-template-columns:32% minmax(0,1fr) 3.55rem;align-items:center;gap:.86rem;min-height:2.55rem;text-align:left;border-bottom:1px solid var(--hair);font-size:1rem}
+.bar:hover,.bar[aria-pressed=true]{background:var(--tint)}
+.bar[aria-pressed=true]:before{content:'';position:absolute;left:-.6rem;top:0;bottom:0;width:.6rem;background:var(--tint);border-left:.22rem solid var(--brand)}
+.bar[aria-pressed=true]{color:var(--dark);font-weight:700}
+.bar strong{text-align:right;font-weight:650;padding-right:.15rem}
+.track{display:block;height:.75rem;background:color-mix(in srgb,var(--brand) 8%,white)}
+.track i{display:block;height:100%;width:var(--w);background:color-mix(in srgb,var(--brand) 52%,#aec1c1);transform-origin:left}
+.page:not(.refresh) .track i{animation:grow .6s calc(.045s * var(--i)) cubic-bezier(.2,.6,.25,1) both}
+.bar[aria-pressed=true] .track i,.bar:hover .track i{background:var(--brand)}
+.short .bar{grid-template-columns:24% minmax(0,1fr) 4.4rem;min-height:2.82rem}
+.roomy .bar{min-height:3.05rem}
+.choose{gap:1rem;margin-bottom:.95rem;flex-wrap:wrap}
+.choose button{font-weight:600;color:var(--gray);font-size:.98rem;line-height:1.2;border-bottom:3px solid transparent;padding:.4em 0}
+.choose button[aria-pressed=true],.choose button:hover{color:var(--brand);border-color:currentColor}
+.process{display:grid;align-content:center;gap:2.5rem;flex:1}
+.route{display:grid;grid-template-columns:repeat(6,1fr)}
+.route button{display:flex;align-items:center;flex-direction:column;position:relative;gap:.6rem;font-weight:600}
+.route button:not(:last-child):before{position:absolute;left:52%;top:1.62rem;width:95%;height:2px;background:var(--soft);content:''}
+.route button:not(:last-child):after{content:'';position:absolute;width:.45rem;height:.45rem;border-top:2px solid var(--brand);border-right:2px solid var(--brand);transform:rotate(45deg);top:1.4rem;left:98%}
+.route b{display:grid;place-items:center;font-size:1.36rem;color:var(--dark);background:var(--tint);width:3.35rem;height:3.35rem;border-radius:50%;z-index:1;transition:color .25s,background .25s}
+.route button[aria-pressed=true] b,.route button:hover b{background:var(--brand);color:white}
+.route button[aria-pressed=true]{color:var(--brand)}
+.flowDetail{grid-template-columns:.7fr 1.6fr}
+.flowDetail .unit{margin-top:.3rem}
+.link{color:var(--brand);border-bottom:2px solid currentColor;font-weight:650}
+.matrix{display:grid;grid-template-columns:.75fr 1fr 1fr;gap:.45rem;text-align:center;align-items:center}
+.matrix b,.matrix span{font-size:.87rem;font-weight:600}
+.matrix :nth-child(3n+1){text-align:left}
+.matrix button{font-weight:700;font-size:2.22rem;min-height:5.32rem;line-height:1}
+.matrix .hit{background:var(--tint);color:var(--dark)}
+.matrix .miss{background:#f9e1ce;color:#813510}
+.matrix button[aria-pressed=true],.matrix button:hover{box-shadow:inset 0 0 0 .18rem currentColor}
+.topics{grid-template-columns:1.28fr 1fr;gap:2.65rem}
+.topics .bar{font-size:.91rem;min-height:2.06rem;grid-template-columns:53% minmax(0,1fr) 3.2rem;gap:.5rem;line-height:1.12}
+.topics .choose,.topics .chart{margin:0}
+.topics aside{padding-left:2rem}
+.topics h3{font-size:1.55rem}
+.keywords{color:var(--brand);font-weight:600;font-size:1rem}
+blockquote{font-size:1.25rem;line-height:1.33;letter-spacing:-.015em;overflow-wrap:anywhere}
+.dark{background:var(--dark);color:white;--hair:#ffffff40;--gray:#e4ebea}
+.dark .choose button[aria-pressed=true],.dark .choose button:hover,.dark .link,.dark #subject span{color:white}
+.dark #points button[aria-current] span,.dark #points button:hover span,.dark #next{background:white;color:var(--dark)}
+.game blockquote{font-size:1.87rem;font-weight:500;line-height:1.23;margin-bottom:1.35rem;text-wrap:pretty}
+.game h3{font-size:2.05rem}
+.game .kicker{color:var(--tint)}
+.answers{gap:.8rem}
+.answers button{border:1.5px solid white;font-weight:600;padding:.64em 1.4em;border-radius:.3em}
+.answers button:enabled:hover,.answers button[aria-pressed=true]{background:white;color:var(--dark)}
+.answers button:disabled:not([aria-pressed=true]){opacity:.56}
+.close{grid-template-columns:1fr 1.1fr}
+.figure{gap:1.3rem;padding:.85rem 0;border-bottom:1px solid var(--hair)}
+.figure:first-child>div{color:#a23a15}
+.figure>div{font-size:3.55rem;min-width:3.65em}
+.figure>span{font-size:1.09rem;font-weight:650}
+.figure small{display:block;color:var(--gray);font-weight:400;margin-top:.2rem}
+.close .note{margin-top:1rem}
+.links{gap:1.4em;font-size:.92rem}
+dialog{border:0;width:min(42rem,94vw);padding:1.7rem 2rem;color:var(--ink);background:var(--paper);max-height:93vh}
+dialog::backdrop{background:#081e27b0;backdrop-filter:blur(6px)}
+dialog h2{font-size:1.7rem}
+dialog .plain{font-size:2.3rem;line-height:1}
+.spread{justify-content:space-between}
+dialog p{font-size:.9rem;margin:1.4rem 0;color:var(--gray)}
+dialog a{margin-right:1.35em;font-size:.92rem}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem;margin-top:1rem}
+#list button{padding:.65rem 0;text-align:left;border-bottom:1px solid var(--hair)}
+#list button span{font-weight:700;color:var(--brand);margin-right:1rem}
+#list button:hover,#list button[aria-current]{background:var(--tint)}
+@media (max-aspect-ratio:3/2){.hero img{object-fit:contain;background:var(--tint)}.front{padding-right:1rem}.pair{gap:2.2rem}aside{padding-left:1.7rem}.page:not(.p0){padding-block:1.5rem}}
+@media (min-aspect-ratio:2/1){:root{--pad:8vw}.hero img{object-fit:contain;background:var(--tint)}}
+@media (max-width:800px),(max-aspect-ratio:1/1){
+ :root{font-size:clamp(16px,2.5vw,21px);--pad:5.4vw}
+ #app{height:auto;min-height:100svh;grid-template-rows:auto 1fr auto}
+ header,footer{min-height:3.6rem;font-size:.83rem;gap:.6rem}
+ footer{background:var(--paper);position:sticky;bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+ .dark footer{background:var(--dark)}
+ #subject{white-space:normal;line-height:1.2}
+ #subject span,.series,#fullLabel,.menu span:last-child{display:none}
+ #points{flex:1}
+ #points button{flex:1;min-width:0;padding:.85rem .08rem}
+ #points span{width:100%;height:4px}
+ .control{gap:.55rem}
+ .control button{height:2.48rem;width:2.48rem}
+ .page{overflow:visible;gap:1.8rem}
+ .page:not(.p0){padding-block:2rem}
+ .headline h2{font-size:2rem;line-height:1.06}
+ .headline>p{font-size:1.03rem}
+ .hero{display:flex;flex-direction:column;height:auto}
+ .hero img{position:static;max-width:none;max-height:72vw;object-fit:cover;order:-1}
+ .front{padding:1.7rem var(--pad);gap:.9rem}
+ h1{font-size:clamp(2.3rem,9.2vw,3.5rem)}
+ .names{margin-top:.3rem}
+ .pair,.flowDetail{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1.65rem}
+ aside,.topics aside,.flowDetail>div:nth-child(2){padding:1.5rem 0 0;border:0;border-top:1px solid var(--hair);scroll-margin-bottom:4.4rem}
+ .readout,.figure>div{font-size:2.9rem}
+ .process{gap:1.8rem}
+ .route{grid-template-columns:repeat(3,1fr);gap:1.1rem .25rem}
+ .route button{font-size:.88rem}
+ .route button:nth-child(3):after,.route button:nth-child(3):before{display:none}
+ .bar,.short .bar,.topics .bar{min-height:2.95rem;font-size:.91rem;gap:.4rem}
+ .medium .bar{grid-template-columns:36% minmax(0,1fr) 3.2rem}
+ .short .bar{grid-template-columns:26% minmax(0,1fr) 4.25rem}
+ .matrix button{font-size:1.75rem}
+ .game blockquote{font-size:1.65rem}
+ .choose{gap:1rem}
+ .choose button{font-size:.93rem}
+ #list{grid-template-columns:1fr}
+ dialog{padding:1rem 1.25rem}
+ .figure{gap:.55rem}
+ .figure>div{font-size:clamp(2.1rem,10vw,3.25rem)}
+ .figure>span{font-size:.97rem}
+}
+@media(max-width:370px){.choose{gap:.62em}.control{gap:.4rem}.control button{width:2.25rem}.bar,.short .bar,.topics .bar{font-size:.86rem}.route button{font-size:.79rem}}
+@media (min-width:801px) and (min-aspect-ratio:1/1){
+ h1{font-size:3.22rem}
+ .p3,.p6{padding-block:1.42rem;gap:1rem}
+ .topics .bar{min-height:1.97rem}
+ .topics .hint{font-size:.82rem;margin-top:.54rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.peta360{display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;padding:9px 14px;border:1px solid currentColor;border-radius:8px;transition:transform .2s}.peta360:hover{transform:translateY(-2px)}
+@media(max-width:850px){#subject{display:none}.peta360{margin-inline:auto}}.p8 #detail a{color:inherit}.p8 .choose{gap:.65em}.p8 .link{font-size:.88em}.p8 .readout{font-size:3.2rem} .p8 .pair{align-items:start}.p8 #detail p{line-height:1.36}.cover .front{gap:.78rem}.cover .names{margin-top:.1rem}@media(max-width:800px){.p8 .readout{font-size:2.25rem}} </style>
+</head>
+<body>
+<noscript>Aktifkan JavaScript untuk melihat tayangan atau baca <a href="laporan.html">laporan lengkap</a>.</noscript>
+<div id="app">
+<header>
+  <button class="plain menu" type="button" aria-label="Daftar isi dan pintasan" aria-haspopup="dialog" id="menu"><span class="hamb" aria-hidden="true"></span><span>Daftar isi</span></button>
+  <span id="subject"></span><a class="peta360" href="peta_3d.html" target="_blank" rel="noopener">⟳ Peta 3D</a>
+  <button id="full" class="plain" type="button" aria-label="Layar penuh" title="Layar penuh (F)"><span id="fullLabel">Layar penuh</span><span class="expand" aria-hidden="true"></span></button>
+</header>
+<main id="stage" role="region" aria-label="Tayangan Statistika Big Data 2026" aria-roledescription="presentasi"></main>
+<footer>
+  <div class="series"><img id="star" src="gambar/bintang.png" alt="">Sains Data <b>ULBI</b></div>
+  <nav aria-label="Pilih halaman" id="points"></nav>
+  <div class="control">
+    <button type="button" class="prev" id="prev" aria-label="Halaman sebelumnya" title="Sebelumnya (panah kiri)">←</button>
+    <span id="position"></span>
+    <button type="button" id="next" aria-label="Halaman berikutnya" title="Berikutnya (panah kanan)">→</button>
+  </div>
+</footer>
+</div>
+<dialog id="contents" aria-labelledby="menuTitle">
+ <div class="spread"><h2 id="menuTitle">Daftar isi</h2><button type="button" class="plain" id="close" aria-label="Tutup">×</button></div>
+ <nav id="list" aria-label="Daftar isi"></nav>
+ <p>Gunakan panah kiri dan kanan untuk berpindah halaman. Tekan Home untuk mulai, End untuk ke akhir, M untuk menu, atau F untuk layar penuh.</p>
+ <a href="sumber.html">Sumber data</a> <a href="laporan.html">Laporan lengkap</a>
+</dialog>
+<p id="status" class="sr" aria-live="polite"></p>
+<script type="application/json" id="data">{"t":{"nama":"01_umkm_sarijadi_sukarasa","judul":"UMKM Sarijadi dan Sukarasa","cover":"Ulasan UMKM di\nSarijadi dan\nSukarasa","warna":"#10634D","sumber":"Google Maps dan arsip Capstone 2","url":"https://www.google.com/maps/","waktu":"15 Des 2022 hingga 14 Des 2026 (perkiraan)","asal":"Kelompok mencocokkan ulasan dengan data mentah dan daftar lokasi Capstone. Dari 42.932 catatan awal, 14.973 teks lolos filter proyek. Sebanyak 14.849 memiliki bintang dan tanggal. Kolom source mengarah ke pencarian tiap lokasi di Google Maps. Tanggal berasal dari konversi waktu relatif.","batas":"Sarijadi menyumbang 14.766 ulasan, sedangkan Sukarasa hanya 83. Basis 609 tempat juga memuat rumah sakit dan apotek. Status UMKM perlu verifikasi per lokasi. Hindari pemeringkatan kelurahan.","aspek":"waktu tunggu","regex":"\\b(?:menunggu|nunggu|tunggu)(?:nya)?\\b","aksi":"Catat waktu dari pesanan masuk hingga selesai pada jam sibuk. Uji pemberian estimasi kepada pelanggan.","ukur":"Pilih usaha sejenis yang sudah terverifikasi di kedua kelurahan. Bandingkan median waktu tunggu per jam sebelum dan sesudah uji coba. Tambah sampel Sukarasa sebelum menilai peluang usaha.","contoh":["Pesanan saya lama sekali, kasir tidak memberi kabar padahal sudah menunggu hampir satu jam.","Hasil jahitan rapi sekali dan petugasnya ramah saat membantu memilih kain.","Tempatnya nyaman untuk makan siang, tetapi antrean kasir cukup lama."],"topik":["Rasa dan menu utama","Makanan dan suasana","Pujian singkat lintas jasa","Interaksi dengan tenaga kesehatan","Waktu tunggu dan kendala layanan","Keramahan petugas","Kenyamanan tempat","Harga dan kebersihan"],"pilihan":[1,1,0,0,3,3,1,0],"fokus":4,"nomor":1,"unit":"lokasi Google Maps","kelompok":"Abdul Aziz (184240006), Farhat Chandra Permana (184240007), Nadine Assyra (184240030), dan Thia Nadela (184240031)","capstone":"Sistem Cerdas Rekomendasi Peluang Bisnis dan Evaluasi UMKM Berbasis Clustering dan Analisis Sentimen Ulasan Google Maps di Kelurahan Sarijadi dan Sukarasa, Kota Bandung","dosen":"Fatia Amalia Maresti, S.Si., M.Si."},"h":{"encoder":"sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2","versi":{"numpy":"2.5.5","pandas":"3.1.2","scikit-learn":"1.10.0","Sastrawi":"1.0.1","torch":"2.14.1+cu130","sentence-transformers":"6.3.0","bertopic":"0.17.4","matplotlib":"3.11.2","ipywidgets":"8.1.9"},"n":14849,"kolom":6,"kosong":0,"duplikat":566,"rating":{"1":981,"2":193,"3":343,"4":846,"5":12486},"median":10.0,"p90":34.0,"lolos":14849,"terhapus_konflik":231,"unik":13716,"latih":10709,"uji":2677,"kelas":{"Negatif":1145,"Positif":12241,"Tengah":330},"kelas_latih":{"Negatif":917,"Positif":9792},"kelas_uji":{"Negatif":228,"Positif":2449},"ciri":{"Mayoritas":{"Latih":0.47763534598560436,"CV":0.4776362121356539,"SD":0.0003924936283899661,"Celah":-8.66150049516623e-07},"BoW":{"Latih":0.9652738538025013,"CV":0.8549649946484146,"SD":0.016488952651437756,"Celah":0.11030885915408672},"TF-IDF":{"Latih":0.8534092663979554,"CV":0.7975559566636209,"SD":0.01433647912324467,"Celah":0.055853309734334555},"TF-IDF + akar":{"Latih":0.8563322677836781,"CV":0.7952433686617529,"SD":0.015786197011587053,"Celah":0.061088899121925166},"MiniLM dasar":{"Latih":0.8541918228631286,"CV":0.8365017944513793,"SD":0.009447344588870255,"Celah":0.01769002841174927},"MiniLM tuning":{"Latih":0.8717858339372324,"CV":0.8510929055268202,"SD":0.010050846704605236,"Celah":0.02069292841041226}},"uji_model":{"Mayoritas":{"Akurasi":0.9148300336197236,"Presisi":0.4574150168098618,"Recall":0.5,"F1":0.4777604369879048},"Dasar":{"Akurasi":0.960776989166978,"Presisi":0.904665143788072,"Recall":0.8274125493398665,"F1":0.8610213571783506},"Tuning":{"Akurasi":0.960403436682854,"Presisi":0.8960510443781347,"Recall":0.8351636543379682,"F1":0.8624683024047521}},"kelas_model":{"Negatif":{"precision":0.8210526315789474,"recall":0.6842105263157895,"f1-score":0.7464114832535885,"support":228.0},"Positif":{"precision":0.971049457177322,"recall":0.986116782360147,"f1-score":0.9785251215559158,"support":2449.0}},"matriks":{"Mayoritas":[[0,228],[0,2449]],"Dasar":[[152,76],[29,2420]],"Tuning":[[156,72],[34,2415]]},"cv":{"lr__C":3,"lr__class_weight":null},"latih_f1":0.8697480074705333,"celah":0.007279705065781128,"delta":0.0014469452264015414,"interval":[[0.8272631882717415,-0.011777954229006491],[0.8809444969633515,0.01150264304560672]],"diagnosis":"Celah latih dan uji kecil serta F1 melampaui mayoritas. Uji pada periode baru tetap diperlukan.","silhouette":0.06844181567430496,"topik":[{"id":0,"tema":"Rasa dan menu utama","jumlah":2412,"kata":["enak","ayam","nasi","tidak","makan","tapi"],"contoh":"Citra rasa Sunda banget, smua menu enak, mantab","baris":12951,"negatif":201,"tengah":92,"positif":2119},{"id":1,"tema":"Makanan dan suasana","jumlah":1927,"kata":["makanan","enak","makanannya","makanannya enak","makanan enak","makan"],"contoh":"Makanan enak..pelayanan oke..tempat nyaman..","baris":6812,"negatif":15,"tengah":26,"positif":1886},{"id":2,"tema":"Pujian singkat lintas jasa","jumlah":1865,"kata":["mantap","ngetour","enak","seru","trip","lagi"],"contoh":"Enak banget sambelnya nampol","baris":13103,"negatif":57,"tengah":41,"positif":1767},{"id":3,"tema":"Interaksi dengan tenaga kesehatan","jumlah":1819,"kata":["dokter","dokternya","baik","ramah","gigi","sangat"],"contoh":"Dokter yang sangat rekomen.. baik dan sabar. kemudian tempat praktek nya nyaman dan bersih.. thanks Dok...","baris":3796,"negatif":13,"tengah":3,"positif":1803},{"id":4,"tema":"Waktu tunggu dan kendala layanan","jumlah":1649,"kata":["tidak","lama","jam","tapi","mau","nunggu"],"contoh":"sorry banget tapi uda pesen lama bangetttttt ternyata sama kasirnya ga di acc pesenannya, mana uang nya ga balik, kalo balik si mening cabut cari makanan lain:(","baris":8459,"negatif":794,"tengah":130,"positif":725},{"id":5,"tema":"Keramahan petugas","jumlah":1529,"kata":["pelayanan","pelayanannya","ramah","bagus","sangat","cepat"],"contoh":"Bagus,,,,,pelayanan ramah,,,cepat dan memuaskan","baris":1205,"negatif":20,"tengah":7,"positif":1502},{"id":6,"tema":"Kenyamanan tempat","jumlah":1260,"kata":["nyaman","tempatnya","tempat","buat","bersih","cozy"],"contoh":"tempatnya bersih nyaman buat nunggu juga recomend bgttt🤍 …","baris":1858,"negatif":1,"tengah":8,"positif":1251},{"id":7,"tema":"Harga dan kebersihan","jumlah":1255,"kata":["laundry","murah","harga","wangi","bersih","harganya"],"contoh":"Rasanya enak, kemasan rapi & harga terjangkau.","baris":8273,"negatif":44,"tengah":23,"positif":1188}],"demo":[{"teks":"Pesanan saya lama sekali, kasir tidak memberi kabar padahal sudah menunggu hampir satu jam.","sentimen":"Negatif","skor":0.9773703217506409,"topik":"Waktu tunggu dan kendala layanan","kata":"tidak, lama, jam, tapi, mau"},{"teks":"Hasil jahitan rapi sekali dan petugasnya ramah saat membantu memilih kain.","sentimen":"Positif","skor":0.9817944765090942,"topik":"Harga dan kebersihan","kata":"laundry, murah, harga, wangi, bersih"},{"teks":"Tempatnya nyaman untuk makan siang, tetapi antrean kasir cukup lama.","sentimen":"Positif","skor":0.9898136258125305,"topik":"Makanan dan suasana","kata":"makanan, enak, makanannya, makanannya enak, makanan enak"}],"indikator":[{"bintang":"1–2","menyebut":150,"total":1174,"proporsi":0.12776831345826234},{"bintang":"4–5","menyebut":156,"total":13332,"proporsi":0.011701170117011701}],"fokus":4,"unit":"lokasi Google Maps","asli":{"Negatif":1174,"Positif":13332,"Tengah":343},"vocab":{"BoW":6159,"TF-IDF":6159,"TF-IDF + akar":4981,"MiniLM":384}},"q":[{"id":"ISO/IEC 5259-2:2024","url":"https://www.iso.org/standard/81860.html","fokus":"Mutu data","bukti":"Ukur kelengkapan enam kolom, format, pengulangan, kecocokan label, dan cakupan wilayah.","batas":"Tanggal berasal dari waktu relatif. Identitas UMKM dan kebenaran isi ulasan perlu diverifikasi."},{"id":"ISO/IEC TS 4213:2022","url":"https://www.iso.org/standard/79799.html","fokus":"Klasifikasi sentimen","bukti":"Hitung ulang prediksi dan matriks dua kelas, akurasi, presisi, recall dan F1.","batas":"Bintang menjadi proksi sentimen. Pengelompokan topik berada di luar uji klasifikasi."},{"id":"ISO/IEC 25059:2023","url":"https://www.iso.org/standard/80655.html","fokus":"Mutu sistem AI","bukti":"Bandingkan pemisahan, konsistensi topik, koherensi dan keragaman. Periksa kesalahan sentimen.","batas":"Kemiripan geometris tidak memastikan bahwa pembaca akan menyetujui setiap nama topik."},{"id":"ISO/IEC TS 25058:2024","url":"https://www.iso.org/standard/82570.html","fokus":"Proses evaluasi AI","bukti":"Hubungkan tujuan, data uji, metode, kriteria proyek, hasil dan keputusan dalam matriks evaluasi.","batas":"Evaluasi internal pada data yang tersedia. Kinerja periode baru dan manfaat di lapangan belum diuji."},{"id":"ISO/IEC 25010:2023","url":"https://www.iso.org/standard/25010","fokus":"Mutu aplikasi","bukti":"Petakan fungsi, waktu respons, ketahanan dan batas pengujian aplikasi ke sembilan karakteristik.","batas":"Pengujian lokal belum membuktikan kesiapan produksi atau kemudahan pakai lintas pengguna."}]}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const {t,h,q}=JSON.parse($('data').textContent);
+const e=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const num=(n,d=0)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(n,d=1)=>num(n*100,d)+'%';
+const pts=n=>(n>0?'+':'')+num(100*n,2);
+const digit=n=>String(n).padStart(2,'0');
+const pages=['Pembuka','Alur penelitian','Distribusi bintang','Validasi silang','Hasil uji','Matriks klasifikasi','Topik ulasan','Kuis prediksi','Mutu ISO','Rekomendasi'];
+const art=['','Diorama dua warung dan penanda lokasi','Diorama gedung layanan dan mesin antrean','Tas belanja, kaus rajut, dan sepatu','Kopi dan kudapan di meja kedai','Ponsel, struk, dan paket'];
+const info=['','Peluang usaha dan evaluasi layanan di dua kelurahan Kota Bandung','Pengalaman warga mengurus dokumen kependudukan di Kota Bandung','Kesesuaian ukuran dan bahan dengan deskripsi penjual','Apa yang pelanggan katakan tentang rasa dan waktu tunggu?','Pengalaman pengguna saat mengakses layanan digital Pos Indonesia'];
+const focus=['','Kata “tunggu”, “menunggu” atau “nunggu”','Kata terkait antrean','Frasa seperti “tidak sesuai”','Kata “lama”, “nunggu” atau “menunggu”','Frasa terkait kendala login'];
+const action=['','Uji perkiraan waktu tunggu','Perjelas informasi antrean','Periksa kesesuaian pesanan','Ukur waktu penyajian','Telusuri kendala masuk akun'];
+const metrics=['F1','Akurasi','Presisi','Recall'];
+const showMetric=m=>m==='Akurasi'?m:m+' makro';
+const feat=Object.keys(h.ciri), models=Object.keys(h.uji_model);
+let bukti=2,pg=0,step=0,rating=Object.keys(h.rating).sort((a,b)=>h.rating[b]-h.rating[a])[0],feature=feat.length-1,metric='F1',model='Tuning',cell=1,topic=h.fokus,sortN=false,quiz=0,guess=[null,null,null];
+const cap=`<span>Studi ${digit(t.nomor)}</span>${e(t.judul)}`;
+const f1d=h.interval.map(r=>r[1]), unsure=f1d[0]<=0 && f1d[1]>=0;
+const cn=h.kelas.Negatif+h.kelas.Positif;
+const flow=[
+ ['Data awal',num(h.n),'ulasan',e(t.asal),2],
+ ['Pembersihan',num(h.unik),'teks unik',`Kami menyeragamkan ejaan dan mempertahankan negasi. Dari ${num(h.lolos)} teks yang lolos pemeriksaan awal, kami menghapus ${num(h.terhapus_konflik)} baris dengan label bertentangan dan ${num(h.lolos-h.terhapus_konflik-h.unik)} pengulangan berdasarkan kata dasar.`,2],
+ ['Fitur teks',num(h.vocab.MiniLM),'dimensi MiniLM','Regresi logistik membandingkan frekuensi kata, TF-IDF dengan dan tanpa stemming serta vektor kalimat dari MiniLM multibahasa. Model mempelajari kosakata dan bobot IDF pada setiap lipatan latih.',3],
+ ['Klasifikasi',num(cn),'teks dua kelas',`Kami membagi data menurut ${e(h.unit)}. Sebanyak ${num(h.latih)} teks masuk pelatihan dan ${num(h.uji)} untuk uji akhir. Regresi logistik menggunakan teks untuk membedakan bintang 1–2 dari 4–5.`,4],
+ ['Topik',num(h.topik.length),'kelompok topik',`BERTopic menggunakan K-Means pada seluruh ${num(h.unik)} vektor kalimat, termasuk ${num(h.kelas.Tengah)} teks berbintang 3. Kata utama tiap topik berasal dari c-TF-IDF. Topik tidak masuk fitur sentimen.`,6],
+ ['Prediksi','3','kasus baru','Tiga kalimat buatan untuk demonstrasi berbeda dari data latih dan uji setelah normalisasi dan stemming. Bandingkan dugaan Anda dengan prediksi kelas model dan baca topik terdekatnya.',7]
+];
+const chart=(rows,id,selected,label,mode='')=>`<div class="chart ${mode}" role="group" aria-label="${e(label)}">${rows.map(([name,frac,value,key],i)=>`<button type="button" class="bar" data-${id}="${e(key)}" aria-pressed="${String(key)===String(selected)}" aria-controls="detail"><span>${e(name)}</span><span class="track" aria-hidden="true"><i style="--w:${frac*100}%;--i:${i}"></i></span><strong>${e(value)}</strong></button>`).join('')}</div>`;
+const select=(names,sel,id,label)=>`<div class="choose" role="group" aria-label="${e(label)}">${names.map(([v,k])=>`<button type="button" data-${id}="${v}" aria-pressed="${String(k===undefined?v:k)===String(sel)}">${e(k===undefined?v:k)}</button>`).join('')}</div>`;
+const big=(n,s)=>`<div class="readout">${n}</div><div class="unit">${s}</div>`;
+const intro=(title,desc)=>`<div class="headline"><div class="kicker">${e(pages[pg])}</div><h2 tabindex="-1">${title}</h2><p>${desc}</p></div>`;
+const side=content=>`<aside id="detail" aria-live="polite" aria-atomic="true">${content}</aside>`;
+function slide(){
+ const r=h.rating;
+ switch(pg){
+ case 0:
+  return `<div class="hero"><div class="front"><div class="kicker">Statistika Big Data 2026 &nbsp; / &nbsp; ${digit(t.nomor)}</div><h1 tabindex="-1">${e(t.cover).replaceAll('\n','<br>')}</h1>
+  <p class="intro">${e(info[t.nomor])}</p>
+  <div class="names">${t.kelompok.replace(', dan ', ', ').split(', ').map(n=>`<div>${e(n).replace(' (',' <span>(')}</span></div>`).join('')}</div>
+  <p class="mentor">Pembimbing<br><b>${e(t.dosen)}</b></p>
+  </div><img alt="${art[t.nomor]}" src="gambar/miniatur.png"></div>`;
+ case 1:{
+  const [name,number,sub,text,dest]=flow[step];
+  return intro('Dari ulasan ke prediksi','Pilih tahap untuk melihat keputusan analisis dan jumlah data yang terlibat.')+
+  `<div class="process"><div class="route" role="group" aria-label="Tahap penelitian">${flow.map(([a],i)=>`<button type="button" data-step="${i}" aria-controls="detail" aria-pressed="${i===step}"><b>${digit(i+1)}</b><span>${a}</span></button>`).join('')}</div>
+  <div class="flowDetail" id="detail" aria-live="polite"><div>${big(number,sub)}</div><div><p>${text}</p><button type="button" class="link" data-go="${dest}">${e(pages[dest])} ↗</button></div></div></div>`;
+ }
+ case 2:{
+  const values=Object.entries(r), role=rating==3?'Kelompok ini hanya masuk analisis topik.':`Kelompok ini memberi label ${rating<3?'negatif':'positif'} pada tugas klasifikasi.`;
+  return intro(`Bagaimana sebaran ${num(h.n)} ulasan?`,`${e(t.sumber)}. ${e(t.waktu)}.`)+
+  `<div class="pair"><div><h3>Proporsi sebelum deduplikasi</h3>${chart(values.map(([k,n])=>[k+' bintang',n/h.n,pc(n/h.n),k]),'rating',rating,'Distribusi bintang','short')}<p class="hint">Pilih baris untuk melihat jumlah dan peran label.</p></div>${side(big(num(r[rating]),'ulasan berbintang '+rating)+`<p>${role} Bintang merupakan petunjuk sentimen yang bisa berbeda dari nada teks.</p><p class="note">Median panjang ulasan ${num(h.median)} kata. Persentil ke-90 mencapai ${num(h.p90)} kata.</p>`)}</div>`;
+ }
+ case 3:{
+  const name=feat[feature],f=h.ciri[name];
+  const explanations=['Pembanding selalu memilih kelas terbanyak di bagian latih.','Model menghitung frekuensi kata pada teks ternormalisasi.','TF-IDF menurunkan bobot istilah yang sering muncul di banyak ulasan.','Sastrawi mengubah kata menjadi bentuk dasar setelah penyaringan kata umum.','Model menggunakan vektor MiniLM dengan parameter regresi bawaan.',`GridSearchCV menguji 14 kombinasi. C terpilih ${num(h.cv.lr__C,h.cv.lr__C<1?1:0)} dengan bobot kelas ${h.cv.lr__class_weight?'seimbang':'seragam'}.`];
+  return intro('Bagaimana fitur memengaruhi hasil?','Empat lipatan validasi memakai data latih yang sama. F1 makro memberi bobot setara pada kedua kelas.')+
+  `<div class="pair"><div><h3>Rata-rata F1 makro pada validasi</h3>${chart(feat.map((k,i)=>[k,h.ciri[k].CV,num(h.ciri[k].CV,3),i]),'feature',feature,'Perbandingan fitur','medium')}<p class="hint">Pilih skenario untuk memeriksa selisih latih dan validasi.</p></div>${side(`<h3>${e(name)}</h3>${big(pts(f.Celah),'poin selisih latih dan validasi')}<p>${explanations[feature]}</p><p class="note">F1 latih ${num(f.Latih,3)}. Simpangan baku F1 validasi ${num(f.SD,3)}.</p>`)}</div>`;
+ }
+ case 4:{
+  const score=h.uji_model[model];
+  return intro('Hasil pada data uji terpisah',`Uji akhir mencakup ${num(h.uji)} teks. Model dasar dan model hasil tuning memakai regresi logistik dengan fitur MiniLM.`)+
+  `<div class="pair"><div>${select(metrics.map(x=>[x]),metric,'metric','Pilih metrik')}<h3>${showMetric(metric)} pada data uji</h3>${chart(models.map(n=>[n,h.uji_model[n][metric],pc(h.uji_model[n][metric],2),n]),'model',model,'Pilih model','short roomy')}<p class="hint">Presisi, recall dan F1 memakai rata-rata makro.</p></div>
+  ${side(`<h3>${e(model)}</h3>${big(pc(score[metric],2),showMetric(metric))}<p>F1 makro hasil tuning berubah ${pts(h.delta)} poin dari model dasar. Rentang bootstrap 95% dari ${pts(f1d[0])} sampai ${pts(f1d[1])} poin.</p><p class="note">${unsure?'Rentang mencakup nol. Bukti perbedaan masih lemah.':'Rentang berada di atas nol. Sampel ini mendukung peningkatan F1.'}</p>`)}</div>`;
+ }
+ case 5:{
+  const cm=h.matriks[model],all=cm.flat(),c=['Negatif','Positif'],row=Math.floor(cell/2),col=cell%2,total=cm[row][0]+cm[row][1];
+  return intro('Ulasan mana yang keliru terbaca?',`Baris menunjukkan label dari bintang. Kolom menunjukkan prediksi. Pilih model dan sel untuk membaca rinciannya.`)+
+  `<div class="pair"><div>${select(models.map(x=>[x]),model,'model','Model matriks')}<div class="matrix" role="group" aria-label="Matriks klasifikasi ${model}"><span>Aktual ↓</span><b>Prediksi negatif</b><b>Prediksi positif</b>
+  ${cm.map((line,i)=>`<b>${c[i]}</b>${line.map((n,j)=>`<button type="button" data-cell="${i*2+j}" class="${i===j?'hit':'miss'}" aria-pressed="${i*2+j===cell}" aria-label="Aktual ${c[i]}, prediksi ${c[j]}, ${num(n)}" aria-controls="detail">${num(n)}</button>`).join('')}`).join('')}</div></div>
+  ${side(big(pc(all[cell]/total,2),`dari kelas ${c[row].toLowerCase()}`)+`<p>Model ${model.toLowerCase()} membaca ${num(all[cell])} dari ${num(total)} teks berlabel ${c[row].toLowerCase()} sebagai ${c[col].toLowerCase()}.</p><p class="note">${model==='Tuning'?e(h.diagnosis):'Pilih Tuning untuk melihat diagnosis model yang digunakan aplikasi.'}</p>`)}</div>`;
+ }
+ case 6:{
+  const a=h.topik[topic],denom=Math.max(...h.topik.map(k=>k.jumlah));
+  return intro(`BERTopic memetakan ${h.topik.length} kelompok ulasan`,`K-Means mengelompokkan ${num(h.unik)} teks. Silhouette ${num(h.silhouette,3)} mengisyaratkan topik yang tumpang tindih.`)+
+  `<div class="pair topics"><div>${select([['Jumlah'],['Porsi negatif']],sortN?'Porsi negatif':'Jumlah','sort','Nilai pada grafik')}${chart(h.topik.map(k=>[k.tema,sortN?k.negatif/k.jumlah:k.jumlah/denom,sortN?pc(k.negatif/k.jumlah):num(k.jumlah),k.id]),'topic',topic,'Pilih topik','topicRows')}<p class="hint">Porsi negatif memakai jumlah teks dalam tiap topik.</p></div>${side(`<h3>${e(a.tema)}</h3><p class="keywords">${e(a.kata.join(', '))}</p><blockquote>“${e(a.contoh)}”</blockquote><p class="note">Baris ${num(a.baris)}. Dalam topik ini, ${num(a.negatif)} dari ${num(a.jumlah)} teks berbintang 1–2.</p>`)}</div>`;
+ }
+ case 7:{
+  const q=h.demo[quiz], g=guess[quiz],v=guess.filter(x=>x!==null).length,ok=guess.filter((x,i)=>x===h.demo[i].sentimen).length;
+  return intro('Bisakah Anda menebak pilihan model?','Tiga kalimat baru untuk demonstrasi. Tebak sentimen lalu bandingkan dengan hasil model dari notebook.')+
+  `<div class="pair game"><div>${select(guess.map((x,i)=>[i,'Kasus '+(i+1)]),'Kasus '+(quiz+1),'quiz','Pilih kasus')}<blockquote>“${e(q.teks)}”</blockquote>
+   <div class="answers">${['Negatif','Positif'].map(k=>`<button type="button" data-guess="${k}" aria-pressed="${g===k}" ${g?'disabled':''}>${k}</button>`).join('')}</div></div>
+  ${side(g ? `<div class="kicker">${q.sentimen===g?'Tebakan sama dengan model':'Model memilih kelas lain'}</div><h3>${e(q.sentimen)}</h3><p>Topik <b>${e(q.topik)}</b></p><p class="note">Skor model ${pc(q.skor)}. Skor ini belum terkalibrasi. Kecocokan tebakan ${ok} dari ${v} jawaban.</p>
+  <button type="button" class="link" ${v===3?'data-restart="yes"':'data-quiz="'+guess.indexOf(null)+'"'}>${v===3?'Ulangi kuis ↺':'Kasus berikutnya →'}</button>`:`<div class="kicker">Giliran Anda</div><h3>Negatif atau positif?</h3><p>Pilih satu jawaban untuk membuka sentimen, skor dan topik prediksi.</p><p class="note">Kuis mengukur kecocokan dengan model. Penilaian manusia dapat berbeda.</p>`)}</div>`;
+ }
+case 8:{
+    const ruj=q[bukti],tab=["Data","Sentimen","Topik","Prosedur","Aplikasi"];
+    const angka=[["0,56%","ulasan berasal dari Sukarasa","Semua 14.849 baris lengkap. Hanya 83 berasal dari Sukarasa, sehingga sampel belum memadai untuk memilih lokasi usaha."],
+       ["68,42%","recall ulasan bintang rendah","Model mengenali 156 dari 228 ulasan berbintang rendah. Periksa pula sebagian prediksi positif agar keluhan tidak terlewat."],
+       ["0,9875","stabilitas rata-rata (ARI)","Delapan topik stabil, tetapi batasnya tumpang tindih. Koherensi Cᵥ mencapai 0,6700 dan 40 dari 48 istilah berbeda."],
+       ["8","keputusan dalam matriks","Pengelola memilih ulasan untuk dibaca, lalu memeriksa isinya. Penilaian independen atas 80 teks dan dampak layanan masih perlu dilakukan."],
+       ["11,634 ms","persentil ke-95 waktu inferensi","Semua 30 prediksi berulang konsisten pada CPU lokal. Pengukuran ini tidak mencakup pemuatan model atau tampilan."]];
+    const [j,u,a]=angka[bukti];
+    return intro("Apa yang sudah diuji?","Pilih bagian untuk melihat hasil dan batasnya. Evaluasi internal ini belum membuktikan sertifikasi ISO.")+
+    `<div class="pair"><div>${select(tab.map((k,i)=>[i,k]),tab[bukti],'bukti','Pilih area pengujian')}
+    <h3>${e(ruj.id)}</h3><p>${e(ruj.bukti)}</p><p class="hint"><a class="link" href="${e(ruj.url)}" rel="noopener" target="_blank">Rujukan resmi ↗</a></p>
+    <p class="hint"><a class="link" href="laporan.html#mutu" rel="noopener" target="_blank">Lihat lima acuan di laporan ↗</a></p></div>
+    ${side(big(j,u)+'<p>'+e(a)+'</p><p class="note">'+e(ruj.batas)+'</p>')}</div>`;
+ }
+
+ case 9:{
+  const [a,b]=h.indikator;
+  return intro(action[t.nomor],`${e(focus[t.nomor])} muncul pada kedua kelompok bintang. Setiap ulasan dihitung satu kali sebelum deduplikasi.`)+
+  `<div class="pair close"><div>${h.indikator.map(k=>`<div class="figure"><div>${pc(k.proporsi,2)}</div><span>Bintang ${e(k.bintang)}<small>${num(k.menyebut)} dari ${num(k.total)} teks</small></span></div>`).join('')}<p class="note">${e(t.batas)}</p></div>${side(`<h3>Langkah uji coba</h3><p>${e(t.aksi)}</p><p>${e(t.ukur)}</p><div class="links"><a href="laporan.html">Laporan ↗</a><a href="sumber.html">Sumber data ↗</a></div>`)}</div>`;
+ }
+ }
+}
+function render(focus=null){
+ $('stage').className='page p'+pg+($('stage').classList.contains('refresh')?' refresh':'');
+ const refresh=$('stage').classList.contains('refresh');
+ const prevWidths=refresh?[...document.querySelectorAll('.track i')].map(b=>b.style.getPropertyValue('--w')):[];
+ $('stage').innerHTML=slide();
+ $('star').style.transform='rotate('+(45*pg)+'deg)';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate){
+   if(refresh)document.querySelectorAll('.track i').forEach((bar,index)=>{
+     const before=prevWidths[index],after=bar.style.getPropertyValue('--w');
+     if(before && after!==before)bar.animate([{width:before},{width:after}],{duration:410,easing:'cubic-bezier(.2,.67,.2,1)'});
+   });
+   else document.querySelectorAll('.route button,.matrix button,.figure,.hero .front>*').forEach((el,index)=>{
+      el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:365,delay:60*index,fill:'backwards',easing:'ease-out'});
+   });
+   document.querySelectorAll('.readout, .game #detail h3').forEach(el=>el.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],{duration:370,delay:85,easing:'cubic-bezier(.2,.8,.35,1.25)',fill:'backwards'}));
+ }
+ $('app').className=pg===0?'cover':pg===7?'dark':'';
+ $('subject').innerHTML=pg===0?'S1 Sains Data, ULBI':cap;
+ $('position').textContent=digit(pg+1)+' / '+digit(pages.length);
+ $('prev').disabled=pg===0;
+ $('next').textContent=pg===pages.length-1?'↺':'→';
+ $('next').setAttribute('aria-label',pg===pages.length-1?'Kembali ke awal':'Halaman berikutnya');
+ $('next').title=pg===pages.length-1?'Kembali ke awal':'Berikutnya (panah kanan)';
+ document.querySelectorAll('nav [data-go]').forEach(b=>{if(Number(b.dataset.go)===pg)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(focus){
+  const el=document.querySelector(focus)||document.querySelector('main h2');
+  if(el)el.focus({preventScroll:true});
+ }
+}
+function go(i){
+ if(i<0||i>=pages.length)return;
+ if($('contents').open)$('contents').close();
+ pg=i;
+ $('stage').classList.remove('refresh');
+ render('main h1, main h2');
+ $('stage').scrollTop=0;
+ window.scrollTo(0,0);
+ $('status').textContent=`Halaman ${pg+1} dari ${pages.length}. ${pages[pg]}`;
+}
+$('points').innerHTML=pages.map((n,i)=>`<button type="button" data-go="${i}" title="${n}" aria-label="${i+1}. ${n}"><span></span></button>`).join('');
+$('list').innerHTML=pages.map((n,i)=>`<button type="button" data-go="${i}"><span>${digit(i+1)}</span>${n}</button>`).join('');
+$('prev').onclick=()=>go(pg-1);
+$('next').onclick=()=>go((pg+1)%pages.length);
+$('menu').onclick=()=>$('contents').showModal();
+$('close').onclick=()=>$('contents').close();
+$('contents').addEventListener('click',ev=>{if(ev.target===$('contents'))$('contents').close()});
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('status').textContent='Layar penuh tidak tersedia.'}};
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;$('fullLabel').textContent=on?'Keluar':'Layar penuh';$('full').setAttribute('aria-label',on?'Keluar layar penuh':'Layar penuh')});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b||b.disabled||!Object.keys(b.dataset).length)return;
+ const [k,s]=Object.entries(b.dataset)[0];
+ if(k==='go')return go(+s);
+ let sel=`[data-${k}="${s}"]`;
+ switch(k){
+ case 'rating':rating=s;break;
+ case 'feature':feature=+s;break;
+ case 'step':step=+s;break;
+ case 'metric':metric=s;break;
+ case 'model':model=s;break;
+ case 'cell':cell=+s;break;
+ case 'topic':topic=+s;break;
+ case 'bukti':bukti=+s;break;
+ case 'sort':sortN=s==='Porsi negatif';break;
+ case 'quiz':quiz=+s;sel='.choose '+sel;break;
+ case 'guess':guess[quiz]=s;sel='aside .link';break;
+ case 'restart':guess.fill(null);quiz=0;sel='[data-guess]';break;
+ default:return;
+ }
+ $('stage').classList.add('refresh');
+ render(sel);
+ if(matchMedia('(max-width: 800px)').matches&&['rating','feature','step','cell','topic','bukti','guess'].includes(k))$('detail').scrollIntoView({block:'nearest'});
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.isComposing)return;
+ const k=ev.key.toLowerCase();
+ if(k==='m'){ev.preventDefault();if($('contents').open)$('contents').close();else $('menu').click();return}
+ if($('contents').open)return;
+ if(k==='f'&&!$('full').hidden){ev.preventDefault();$('full').click();return}
+ if(k===' '&&ev.target.closest('button,a'))return;
+ const dest={'arrowright':pg+1,'pagedown':pg+1,' ':pg+1,'arrowleft':pg-1,'pageup':pg-1,'home':0,'end':pages.length-1}[k];
+ if(typeof dest==='number'){ev.preventDefault();go(dest)}
+});
+let touch=null;
+$('stage').addEventListener('touchstart',ev=>{touch=ev.touches.length===1?ev.touches[0]:null},{passive:true});
+$('stage').addEventListener('touchend',ev=>{if(!touch||!ev.changedTouches.length||ev.touches.length)return;const end=ev.changedTouches[0],x=end.clientX-touch.clientX,y=end.clientY-touch.clientY;touch=null;if(Math.abs(x)>80&&Math.abs(x)>2.5*Math.abs(y))go(pg+(x<0?1:-1))},{passive:true});
+render();
+</script>
+</body>
+</html>

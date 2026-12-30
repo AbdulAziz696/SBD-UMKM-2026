@@ -1,0 +1,168 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Sumber UMKM Sarijadi dan Sukarasa</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--accent:#10634D;--ink:#132e3c}*{box-sizing:border-box}body{background:#f1f4f5;color:var(--ink);font:17px/1.65 'Segoe UI',Arial,sans-serif;margin:0}main{width:min(100%,1000px);background:white;margin:0 auto;padding:52px 76px 80px;border-top:9px solid var(--accent)}h1,h2,h3{line-height:1.17;text-wrap:balance}h1{font-size:43px;letter-spacing:-1.3px;color:var(--accent);margin:.5em 0}h2{font-size:29px;padding-top:1.1em;border-top:1px solid #c4d4d9;margin-top:1.5em;color:var(--accent)}h3{font-size:21px;margin-top:1.5em}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}table{width:100%;border-collapse:collapse;display:block;overflow:auto;white-space:normal;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:8px 14px;vertical-align:top}tr:nth-child(even){background:#f3f6f7}th{background:var(--accent);color:white;white-space:nowrap}img{display:block;width:100%;height:auto;max-width:100%;margin:1.4em auto}blockquote{margin:1em 0;padding:2px 24px;background:#f3f6f7;border-left:5px solid var(--accent)}nav{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:28px;font-weight:600;font-size:15px}code{overflow-wrap:anywhere;font-size:14px}pre{background:#eff3f6;white-space:pre-wrap;padding:18px}p{overflow-wrap:anywhere}@media(max-width:650px){main{padding:20px}body{font-size:16px}h1{font-size:33px}h2{font-size:25px}td,th{padding:6px 8px}}@media print{body{font-size:11pt;background:white}main{padding:0;border:0}nav{display:none}h1,h2,h3{break-after:avoid}img,table,tr,blockquote{break-inside:avoid}h1{font-size:26pt}h2{font-size:19pt}th{color:#162f42;background:#e6eded}img{max-height:11cm;object-fit:contain}table{font-size:10pt}}
+</style></head><body><main><nav><a href="laporan.html">Laporan</a><a href="reviews.csv">Data</a></nav><h1>Asal data ulasan Sarijadi dan Sukarasa</h1>
+<p><strong>Nama data</strong> — Ulasan Google Maps berbintang pada basis lokasi UMKM Capstone Project 2, Kecamatan Sukasari, Kota Bandung. Data berasal dari arsip pengumpulan Capstone Project 2 oleh Abdul Aziz, Farhat Chandra Permana, dan Nadine Assyra. Analisis Statistika Big Data dikerjakan Kelompok 2 bersama Thia Nadela. Ekstrak untuk tugas Statistika Big Data dibuat pada 27 Desember 2026 dari arsip lokal kelompok.</p>
+<p><strong>Sumber publik</strong> — <a href="https://www.google.com/maps/">Google Maps</a>. Kolom <code>source</code> menunjuk pencarian nama tempat di sekitar koordinat arsip, sebagaimana pola dalam <code>src/scraper.py</code>. Contohnya <a href="https://www.google.com/maps/search/Cahaya%20Tailor/@-6.883451,107.572633,18z">Cahaya Tailor</a>. Hasil pencarian dapat berubah. Tautan mengarah ke lokasi dan tidak menjamin sebuah ulasan individual masih tersedia. Arsip kelompok tidak memiliki URL unduhan publik yang tercatat.</p>
+<h2>Dari data asli ke berkas analisis</h2>
+<table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th style="text-align:right">Baris tersisa</th>
+<th>Alasan perubahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arsip mentah</td>
+<td style="text-align:right">42.932</td>
+<td>Setiap entri memiliki ID ulasan sendiri</td>
+</tr>
+<tr>
+<td>Tempat lolos pemeriksaan lokasi Capstone</td>
+<td style="text-align:right">42.162</td>
+<td>770 baris tidak cocok dengan daftar lokasi yang dipakai</td>
+</tr>
+<tr>
+<td>Penyaringan waktu</td>
+<td style="text-align:right">28.656</td>
+<td>13.506 baris tersaring menurut log periode Capstone</td>
+</tr>
+<tr>
+<td>Teks tersedia</td>
+<td style="text-align:right">18.755</td>
+<td>9.901 baris dengan kurang dari tiga karakter setelah pembersihan awal</td>
+</tr>
+<tr>
+<td>Penyaringan bahasa</td>
+<td style="text-align:right">14.983</td>
+<td>3.772 baris ditandai oleh penyaring bahasa Capstone</td>
+</tr>
+<tr>
+<td>Korpus bersih Capstone</td>
+<td style="text-align:right">14.973</td>
+<td>10 baris tersisa paling banyak satu karakter setelah pembersihan penuh</td>
+</tr>
+<tr>
+<td>Ulasan berbintang dan bertanggal</td>
+<td style="text-align:right"><strong>14.849</strong></td>
+<td>124 teks tanpa bintang maupun tanggal dikeluarkan</td>
+</tr>
+</tbody>
+</table>
+<p>Tahapan mengikuti <code>data/full/output/log_preprocessing_bab35.json</code> dan <code>src/preprocessing.py</code>. Jumlah sepuluh baris pada penyaring panjang teks akhir dihitung dari selisih karena semua ID mentah unik. Sebanyak 14.973 ID pada <code>data/full/clean/umkm_reviews_clean.csv</code> cocok dengan <code>data/full/raw/umkm_reviews_raw.csv</code> beserta tujuh kolom bersama, termasuk teks, tempat, kelurahan, tanggal, dan bintang. Kelurahan pada ekstrak juga cocok dengan <code>data/full/clean/umkm_lokasi_clean.csv</code> dan <code>Revisi_Capstone_2/Analisis/spasial_lokasi.csv</code>.</p>
+<p>Nama dan profil pengulas tidak disertakan. Pola telepon, nomor panjang, akun, surel, dan URL pada teks disamarkan secara otomatis pada 29 baris. Teks bebas masih mungkin menyebut nama atau informasi pribadi. Bagikan hasil agregat dan periksa ulang kutipan sebelum presentasi. Ekstrak berisi 14.283 teks berbeda sebelum normalisasi model. Teks yang sama dapat muncul pada beberapa ID ulasan.</p>
+<h2>Cakupan dan batas penafsiran</h2>
+<table>
+<thead>
+<tr>
+<th>Kelurahan</th>
+<th style="text-align:right">URL lokasi</th>
+<th style="text-align:right">Bintang 1</th>
+<th style="text-align:right">Bintang 2</th>
+<th style="text-align:right">Bintang 3</th>
+<th style="text-align:right">Bintang 4</th>
+<th style="text-align:right">Bintang 5</th>
+<th style="text-align:right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sarijadi</td>
+<td style="text-align:right">552</td>
+<td style="text-align:right">975</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">343</td>
+<td style="text-align:right">844</td>
+<td style="text-align:right">12.412</td>
+<td style="text-align:right">14.766</td>
+</tr>
+<tr>
+<td>Sukarasa</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">74</td>
+<td style="text-align:right">83</td>
+</tr>
+<tr>
+<td>Gabungan</td>
+<td style="text-align:right">609</td>
+<td style="text-align:right">981</td>
+<td style="text-align:right">193</td>
+<td style="text-align:right">343</td>
+<td style="text-align:right">846</td>
+<td style="text-align:right">12.486</td>
+<td style="text-align:right">14.849</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Tanggal.</strong> Arsip mentah terakhir diperbarui 14 Desember 2026 dan arsip bersih pada 25 Desember 2026. Kolom <code>date</code> mengambil <code>waktu_ulasan</code> dari arsip. Fungsi <code>parse_relative_date</code> mengonversi keterangan waktu relatif dari Google Maps dengan 30 hari per bulan dan 365 hari per tahun. Rentang perkiraan 15 Desember 2022 hingga 14 Desember 2026 mencakup 6.192 baris bertahun 2026. Hindari inferensi perubahan harian atau musiman.</li>
+<li><strong>Keterwakilan.</strong> Sarijadi menyumbang 99,44% baris. Hasil gabungan terutama menggambarkan Sarijadi. Terlalu sedikit ulasan Sukarasa untuk pemeringkatan komparatif yang andal. Ada 607 nama untuk 609 URL lokasi. Dua nama dipakai oleh lebih dari satu lokasi.</li>
+<li><strong>Status usaha.</strong> Kerangka lokasi mengikuti Capstone. Terdapat penjahit, penatu, kedai kopi, dan warung makan, serta 863 ulasan berkategori asli <code>Government hospital</code> dan 466 berkategori <code>Pharmacy</code>. Beberapa lokasi merupakan gerai berjejaring. Klasifikasi sektor, kepemilikan dan skala usaha perlu dikonfirmasi sebelum membuat klaim khusus UMKM atau rekomendasi investasi.</li>
+<li><strong>Label.</strong> Bintang 1–2, 3 dan 4–5 merupakan proksi sentimen negatif, netral dan positif. Penilaian independen oleh manusia belum tersedia. Menurut <code>Revisi_Capstone_2/00_Baca_Dulu.md</code>, penelitian utama memilih IndoBERT berdasarkan validasi. Hasil prediksi Capstone tidak disalin ke ekstrak.</li>
+</ul>
+<h2>Kamus kolom dan pemeriksaan</h2>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>Teks ulasan setelah penyamaran pola kontak</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>Bintang individual antara 1 dan 5</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>Perkiraan tanggal asli dalam format tahun-bulan-hari</td>
+</tr>
+<tr>
+<td><code>place</code></td>
+<td>Nama tempat dalam arsip</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>Kelurahan lokasi</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>URL pencarian tempat di Google Maps</td>
+</tr>
+</tbody>
+</table>
+<p>Sidik berkas SHA-256 berikut memungkinkan pemeriksaan salinan data.</p>
+<table>
+<thead>
+<tr>
+<th>Berkas</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>umkm_reviews_raw.csv</code></td>
+<td><code>21C0FD14875358303A4DAECDD857B1034F95AD2E9F2ED0606EA8298753117DAA</code></td>
+</tr>
+<tr>
+<td><code>umkm_reviews_clean.csv</code></td>
+<td><code>0C3A0EF6007922F83DB066DF3D14028C3563FF79D251309D7DCE7FCFFC1D6041</code></td>
+</tr>
+<tr>
+<td>Ekstrak 14.849 baris</td>
+<td><code>C85E42B2B65A98F865D7D7FF22F7D2FD69F19DAA2083D0ED7C3FB74F1D5BF528</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Pemeriksaan sumber untuk evaluasi mutu</h3>
+<p>Lihat <a href="hasil_iso.json">hasil data</a> dan <a href="matriks_evaluasi.csv">matriks evaluasi</a> untuk pemeriksaan yang mengacu pada <a href="https://www.iso.org/standard/81860.html">ISO/IEC 5259-2:2024</a>. Seluruh baris memenuhi aturan format. Sukarasa hanya menyumbang 0,56% ulasan. Tanggal dan jenis usaha perlu diperiksa secara terpisah.</p>
+</main></body></html>

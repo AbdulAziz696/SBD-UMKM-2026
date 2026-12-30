@@ -1,0 +1,22 @@
+[theme]
+base = "light"
+primaryColor = "#10634D"
+backgroundColor = "#F6F8F7"
+secondaryBackgroundColor = "#EBF0EF"
+textColor = "#152E32"
+paddingTop = "0.85rem"
+paddingBottom = "1.5rem"
+baseRadius = "0.75rem"
+buttonRadius = "0.65rem"
+showWidgetBorder = true
+borderColor = "#CFDAD6"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "127.0.0.1"
+fileWatcherType = "none"
