@@ -1,0 +1,36 @@
+<section class="place" aria-label="Ruang tiga dimensi ulasan">
+ <div class="top">
+   <div class="mode" role="group" aria-label="Susunan titik">
+     <button data-mode="0" aria-pressed="true">Kemiripan teks</button><button data-mode="1" aria-pressed="false">Bintang</button><button data-mode="2" aria-pressed="false">Topik</button>
+   </div>
+   <button id="spin" aria-label="Putar satu putaran penuh">⟳ &nbsp; Putar 360°</button>
+ </div>
+ <div class="stage">
+  <div class="viewport">
+    <canvas tabindex="0" role="img" aria-label="Peta ulasan tiga dimensi. Gunakan tombol panah untuk memutar, tombol tambah dan kurang untuk zoom, atau pilih baris dengan tombol di panel."></canvas>
+    <div class="angle" aria-hidden="true">0°</div>
+    <div class="hint">Seret untuk memutar · Pilih titik untuk membaca ulasan</div>
+    <div class="zoom"><button id="plus" aria-label="Perbesar peta">+</button><button id="minus" aria-label="Perkecil peta">−</button><button id="home" aria-label="Kembalikan sudut awal" title="Sudut awal">⌂</button></div>
+    <div class="tip" hidden></div>
+  </div>
+  <aside>
+   <div class="label" id="count">SAMPEL</div>
+   <div class="legend" role="group" aria-label="Saring peringkat">
+    <button data-range="0" aria-pressed="true">Semua</button><button data-range="1" aria-pressed="false"><i>◆</i> 1–2</button><button data-range="2" aria-pressed="false"><i>▲</i> 3</button><button data-range="3" aria-pressed="false"><i>●</i> 4–5</button>
+   </div>
+   <select id="topics" aria-label="Saring berdasarkan topik"><option value="-1">Semua topik</option></select>
+   <div class="reading" aria-live="polite">
+    <div class="label" id="item"></div>
+    <strong id="title"></strong>
+    <blockquote id="text"></blockquote>
+   </div>
+   <div class="move"><button id="back" aria-label="Ulasan sebelumnya">←</button><button id="forward">Ulasan berikutnya &nbsp; →</button></div>
+  </aside>
+ </div>
+ <div class="bottom">
+   <button id="auto" aria-pressed="false">▶ &nbsp; Putar otomatis</button>
+   <input type="range" min="0" max="360" step="1" value="0" aria-label="Sudut horizontal dalam derajat">
+   <output>0°</output>
+ </div>
+ <div id="ket"></div>
+</section>

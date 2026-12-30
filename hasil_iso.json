@@ -1,0 +1,160 @@
+{
+  "acuan": [
+    {
+      "id": "ISO/IEC 5259-2:2024",
+      "url": "https://www.iso.org/standard/81860.html",
+      "fokus": "Mutu data",
+      "bukti": "Ukur kelengkapan enam kolom, format, pengulangan, kecocokan label, dan cakupan wilayah.",
+      "batas": "Tanggal berasal dari waktu relatif. Identitas UMKM dan kebenaran isi ulasan perlu diverifikasi."
+    },
+    {
+      "id": "ISO/IEC TS 4213:2022",
+      "url": "https://www.iso.org/standard/79799.html",
+      "fokus": "Klasifikasi sentimen",
+      "bukti": "Hitung ulang prediksi dan matriks dua kelas, akurasi, presisi, recall dan F1.",
+      "batas": "Bintang menjadi proksi sentimen. Pengelompokan topik berada di luar uji klasifikasi."
+    },
+    {
+      "id": "ISO/IEC 25059:2023",
+      "url": "https://www.iso.org/standard/80655.html",
+      "fokus": "Mutu sistem AI",
+      "bukti": "Bandingkan pemisahan, konsistensi topik, koherensi dan keragaman. Periksa kesalahan sentimen.",
+      "batas": "Kemiripan geometris tidak memastikan bahwa pembaca akan menyetujui setiap nama topik."
+    },
+    {
+      "id": "ISO/IEC TS 25058:2024",
+      "url": "https://www.iso.org/standard/82570.html",
+      "fokus": "Proses evaluasi AI",
+      "bukti": "Hubungkan tujuan, data uji, metode, kriteria proyek, hasil dan keputusan dalam matriks evaluasi.",
+      "batas": "Evaluasi internal pada data yang tersedia. Kinerja periode baru dan manfaat di lapangan belum diuji."
+    },
+    {
+      "id": "ISO/IEC 25010:2023",
+      "url": "https://www.iso.org/standard/25010",
+      "fokus": "Mutu aplikasi",
+      "bukti": "Petakan fungsi, waktu respons, ketahanan dan batas pengujian aplikasi ke sembilan karakteristik.",
+      "batas": "Pengujian lokal belum membuktikan kesiapan produksi atau kemudahan pakai lintas pengguna."
+    }
+  ],
+  "data": {
+    "total": 14849,
+    "lengkap": 14849,
+    "kosong": {
+      "text": 0,
+      "rating": 0,
+      "date": 0,
+      "place": 0,
+      "region": 0,
+      "source": 0
+    },
+    "valid": 14849,
+    "unik": 13716,
+    "duplikat": 566,
+    "label_sesuai": 13716,
+    "wilayah": {
+      "Sarijadi": 14766,
+      "Sukarasa": 83
+    },
+    "lokasi": 609,
+    "konflik": 231,
+    "catatan": "Konflik adalah jumlah baris yang tersisih setelah stemming, diambil dari hasil.json. Duplikat persis dihitung sebelum pemrosesan.",
+    "proporsi_wilayah": {
+      "Sarijadi": 0.9944103980065998,
+      "Sukarasa": 0.005589601993400229
+    }
+  },
+  "klasifikasi": {
+    "lokasi_latih": 466,
+    "lokasi_uji": 119,
+    "irisan_lokasi": 0,
+    "urutan_kelas": [
+      "Negatif",
+      "Positif"
+    ],
+    "prediksi_diperiksa": 2677,
+    "benar": 2571,
+    "wilayah": {
+      "Sarijadi": [
+        227,
+        2438
+      ],
+      "Sukarasa": [
+        1,
+        11
+      ]
+    },
+    "matriks_aktual_prediksi": [
+      [
+        156,
+        72
+      ],
+      [
+        34,
+        2415
+      ]
+    ],
+    "skor": {
+      "Akurasi": 0.960403436682854,
+      "Presisi": 0.8960510443781347,
+      "Recall": 0.8351636543379682,
+      "F1": 0.8624683024047521
+    },
+    "presisi_kelas": [
+      0.8210526315789474,
+      0.971049457177322
+    ],
+    "recall_kelas": [
+      0.6842105263157895,
+      0.986116782360147
+    ],
+    "f1_kelas": [
+      0.7464114832535885,
+      0.9785251215559158
+    ]
+  },
+  "pemeriksaan": [
+    {
+      "nama": "Kelengkapan",
+      "aturan": "Semua enam kolom terisi",
+      "aktual": 14849,
+      "target": 14849,
+      "sesuai": true
+    },
+    {
+      "nama": "Validitas struktur",
+      "aturan": "Rating, tanggal, wilayah dan awalan tautan sesuai format",
+      "aktual": 14849,
+      "target": 14849,
+      "sesuai": true
+    },
+    {
+      "nama": "Konsistensi label",
+      "aturan": "Label mengikuti bintang dan partisi sesuai",
+      "aktual": 13716,
+      "target": 13716,
+      "sesuai": true
+    },
+    {
+      "nama": "Pemisahan lokasi",
+      "aturan": "Tidak ada ID bersama",
+      "aktual": 0,
+      "target": 0,
+      "sesuai": true
+    },
+    {
+      "nama": "Reproduksi prediksi",
+      "aturan": "Semua prediksi cocok dengan audit",
+      "aktual": 2677,
+      "target": 2677,
+      "sesuai": true
+    }
+  ],
+  "lingkup": "Evaluasi internal selektif. Kriteria ditetapkan untuk proyek, tanpa klaim kesesuaian penuh atau sertifikasi.",
+  "masukan": {
+    "reviews.csv": "c85e42b2b65a98f865d7d7ff22f7d2fd69f19daa2083d0ed7c3fb74f1d5bf528",
+    "audit.csv": "0a87e3c1b627e8912f46356b0dfbdc00b571cb229d875b039f3a1f12654a3246",
+    "vektor.npz": "829f19eccdd01858d365dc79ae2fb0a361f82f3932fadbd0d7bf679b991e4f94",
+    "parameter.npz": "bb5d3eecbc83da69f1a3f2d7adb7b50eeb7b7a5d117987d217b867073377c11f",
+    "hasil.json": "2b3692dcd595e2da371856cd0effd124affdafbf7c4b9f28f77c44c56d1d1b1e"
+  }
+}

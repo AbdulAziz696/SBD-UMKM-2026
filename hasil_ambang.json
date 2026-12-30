@@ -1,0 +1,363 @@
+{
+  "metode": "Regresi logistik C=3 tanpa bobot kelas pada vektor MiniLM tetap. Prediksi negatif jika skor kelas negatif setidaknya sebesar ambang. Setiap putaran memakai lima lipatan terpisah per lokasi dan memberi setiap ulasan satu prediksi dari model yang belum melihat lokasinya.",
+  "baris": 10709,
+  "negatif": 917,
+  "lokasi": 466,
+  "versi": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5"
+  },
+  "catatan": [
+    "Rerata 25 lipatan memberi bobot sama ke setiap lipatan, sejalan dengan cek_generalisasi.py.",
+    "Tiap putaran menggabungkan seluruh prediksi validasi 10.709 ulasan sebelum menghitung metrik. Salah alarm berarti ulasan berbintang 4–5 yang ditandai negatif.",
+    "Percobaan eksploratif memakai kembali partisi latih untuk C yang telah dipilih. Lima putaran memakai kembali data yang sama. Tidak ada skor uji akhir untuk ambang alternatif.",
+    "Ambang aplikasi tetap 0,50. Tentukan biaya salah alarm dan keluhan yang terlewat, lalu konfirmasikan keputusan pada data baru berlabel independen."
+  ],
+  "kandidat": [
+    {
+      "ambang_negatif": 0.5,
+      "rerata_25_lipatan": {
+        "f1_makro": 0.8464877704186687,
+        "presisi_negatif": 0.8002851513645922,
+        "recall_negatif": 0.6503536376530415
+      },
+      "rerata_5_putaran": {
+        "f1_makro": 0.8470195710121278,
+        "presisi_negatif": 0.799839098284499,
+        "recall_negatif": 0.6510359869138496,
+        "negatif_terdeteksi": 597.0,
+        "negatif_terlewat": 320.0,
+        "salah_alarm": 149.4,
+        "positif_tepat": 9642.6
+      },
+      "putaran": [
+        {
+          "seed": 2028,
+          "f1_makro": 0.8489087628411875,
+          "presisi_negatif": 0.8051075268817204,
+          "recall_negatif": 0.653217011995638,
+          "negatif_terdeteksi": 599,
+          "negatif_terlewat": 318,
+          "salah_alarm": 145,
+          "positif_tepat": 9647
+        },
+        {
+          "seed": 2029,
+          "f1_makro": 0.8444090240912665,
+          "presisi_negatif": 0.7975708502024291,
+          "recall_negatif": 0.6444929116684842,
+          "negatif_terdeteksi": 591,
+          "negatif_terlewat": 326,
+          "salah_alarm": 150,
+          "positif_tepat": 9642
+        },
+        {
+          "seed": 2030,
+          "f1_makro": 0.848756338550527,
+          "presisi_negatif": 0.8013333333333333,
+          "recall_negatif": 0.6553980370774264,
+          "negatif_terdeteksi": 601,
+          "negatif_terlewat": 316,
+          "salah_alarm": 149,
+          "positif_tepat": 9643
+        },
+        {
+          "seed": 2031,
+          "f1_makro": 0.8480309383259004,
+          "presisi_negatif": 0.798140770252324,
+          "recall_negatif": 0.6553980370774264,
+          "negatif_terdeteksi": 601,
+          "negatif_terlewat": 316,
+          "salah_alarm": 152,
+          "positif_tepat": 9640
+        },
+        {
+          "seed": 2032,
+          "f1_makro": 0.8449927912517582,
+          "presisi_negatif": 0.7970430107526881,
+          "recall_negatif": 0.6466739367502726,
+          "negatif_terdeteksi": 593,
+          "negatif_terlewat": 324,
+          "salah_alarm": 151,
+          "positif_tepat": 9641
+        }
+      ]
+    },
+    {
+      "ambang_negatif": 0.45,
+      "rerata_25_lipatan": {
+        "f1_makro": 0.852898757984101,
+        "presisi_negatif": 0.7821265329589754,
+        "recall_negatif": 0.6844471174094795
+      },
+      "rerata_5_putaran": {
+        "f1_makro": 0.8533204602754827,
+        "presisi_negatif": 0.7817406287514203,
+        "recall_negatif": 0.6850599781897492,
+        "negatif_terdeteksi": 628.2,
+        "negatif_terlewat": 288.8,
+        "salah_alarm": 175.4,
+        "positif_tepat": 9616.6
+      },
+      "putaran": [
+        {
+          "seed": 2028,
+          "f1_makro": 0.8515216286630141,
+          "presisi_negatif": 0.78,
+          "recall_negatif": 0.6804798255179935,
+          "negatif_terdeteksi": 624,
+          "negatif_terlewat": 293,
+          "salah_alarm": 176,
+          "positif_tepat": 9616
+        },
+        {
+          "seed": 2029,
+          "f1_makro": 0.8527879687170609,
+          "presisi_negatif": 0.7825,
+          "recall_negatif": 0.6826608505997819,
+          "negatif_terdeteksi": 626,
+          "negatif_terlewat": 291,
+          "salah_alarm": 174,
+          "positif_tepat": 9618
+        },
+        {
+          "seed": 2030,
+          "f1_makro": 0.8548257021473955,
+          "presisi_negatif": 0.7814814814814814,
+          "recall_negatif": 0.6902944383860414,
+          "negatif_terdeteksi": 633,
+          "negatif_terlewat": 284,
+          "salah_alarm": 177,
+          "positif_tepat": 9615
+        },
+        {
+          "seed": 2031,
+          "f1_makro": 0.8531735776143808,
+          "presisi_negatif": 0.7787391841779975,
+          "recall_negatif": 0.6870229007633588,
+          "negatif_terdeteksi": 630,
+          "negatif_terlewat": 287,
+          "salah_alarm": 179,
+          "positif_tepat": 9613
+        },
+        {
+          "seed": 2032,
+          "f1_makro": 0.8542934242355621,
+          "presisi_negatif": 0.785982478097622,
+          "recall_negatif": 0.6848418756815703,
+          "negatif_terdeteksi": 628,
+          "negatif_terlewat": 289,
+          "salah_alarm": 171,
+          "positif_tepat": 9621
+        }
+      ]
+    },
+    {
+      "ambang_negatif": 0.4,
+      "rerata_25_lipatan": {
+        "f1_makro": 0.8566455679124014,
+        "presisi_negatif": 0.7627374339800678,
+        "recall_negatif": 0.7142338370802405
+      },
+      "rerata_5_putaran": {
+        "f1_makro": 0.8569055088719816,
+        "presisi_negatif": 0.7619280422392098,
+        "recall_negatif": 0.714721919302072,
+        "negatif_terdeteksi": 655.4,
+        "negatif_terlewat": 261.6,
+        "salah_alarm": 204.8,
+        "positif_tepat": 9587.2
+      },
+      "putaran": [
+        {
+          "seed": 2028,
+          "f1_makro": 0.8548045323214117,
+          "presisi_negatif": 0.7602339181286549,
+          "recall_negatif": 0.7088331515812432,
+          "negatif_terdeteksi": 650,
+          "negatif_terlewat": 267,
+          "salah_alarm": 205,
+          "positif_tepat": 9587
+        },
+        {
+          "seed": 2029,
+          "f1_makro": 0.8568242573669735,
+          "presisi_negatif": 0.7667844522968198,
+          "recall_negatif": 0.7099236641221374,
+          "negatif_terdeteksi": 651,
+          "negatif_terlewat": 266,
+          "salah_alarm": 198,
+          "positif_tepat": 9594
+        },
+        {
+          "seed": 2030,
+          "f1_makro": 0.8595050382810796,
+          "presisi_negatif": 0.762945914844649,
+          "recall_negatif": 0.7230098146128681,
+          "negatif_terdeteksi": 663,
+          "negatif_terlewat": 254,
+          "salah_alarm": 206,
+          "positif_tepat": 9586
+        },
+        {
+          "seed": 2031,
+          "f1_makro": 0.8551658417229481,
+          "presisi_negatif": 0.7569444444444444,
+          "recall_negatif": 0.7131952017448201,
+          "negatif_terdeteksi": 654,
+          "negatif_terlewat": 263,
+          "salah_alarm": 210,
+          "positif_tepat": 9582
+        },
+        {
+          "seed": 2032,
+          "f1_makro": 0.8582278746674946,
+          "presisi_negatif": 0.7627314814814815,
+          "recall_negatif": 0.7186477644492911,
+          "negatif_terdeteksi": 659,
+          "negatif_terlewat": 258,
+          "salah_alarm": 205,
+          "positif_tepat": 9587
+        }
+      ]
+    },
+    {
+      "ambang_negatif": 0.35,
+      "rerata_25_lipatan": {
+        "f1_makro": 0.8573821319360162,
+        "presisi_negatif": 0.7347837696395522,
+        "recall_negatif": 0.7451226863598106
+      },
+      "rerata_5_putaran": {
+        "f1_makro": 0.85754032338046,
+        "presisi_negatif": 0.733957786262523,
+        "recall_negatif": 0.745474372955289,
+        "negatif_terdeteksi": 683.6,
+        "negatif_terlewat": 233.4,
+        "salah_alarm": 247.8,
+        "positif_tepat": 9544.2
+      },
+      "putaran": [
+        {
+          "seed": 2028,
+          "f1_makro": 0.8551888617999797,
+          "presisi_negatif": 0.7283422459893049,
+          "recall_negatif": 0.742639040348964,
+          "negatif_terdeteksi": 681,
+          "negatif_terlewat": 236,
+          "salah_alarm": 254,
+          "positif_tepat": 9538
+        },
+        {
+          "seed": 2029,
+          "f1_makro": 0.860235097894781,
+          "presisi_negatif": 0.7389903329752954,
+          "recall_negatif": 0.7502726281352236,
+          "negatif_terdeteksi": 688,
+          "negatif_terlewat": 229,
+          "salah_alarm": 243,
+          "positif_tepat": 9549
+        },
+        {
+          "seed": 2030,
+          "f1_makro": 0.8611914502250375,
+          "presisi_negatif": 0.740343347639485,
+          "recall_negatif": 0.752453653217012,
+          "negatif_terdeteksi": 690,
+          "negatif_terlewat": 227,
+          "salah_alarm": 242,
+          "positif_tepat": 9550
+        },
+        {
+          "seed": 2031,
+          "f1_makro": 0.8523124385123533,
+          "presisi_negatif": 0.7242489270386266,
+          "recall_negatif": 0.7360959651035986,
+          "negatif_terdeteksi": 675,
+          "negatif_terlewat": 242,
+          "salah_alarm": 257,
+          "positif_tepat": 9535
+        },
+        {
+          "seed": 2032,
+          "f1_makro": 0.8587737684701495,
+          "presisi_negatif": 0.7378640776699029,
+          "recall_negatif": 0.7459105779716467,
+          "negatif_terdeteksi": 684,
+          "negatif_terlewat": 233,
+          "salah_alarm": 243,
+          "positif_tepat": 9549
+        }
+      ]
+    },
+    {
+      "ambang_negatif": 0.3,
+      "rerata_25_lipatan": {
+        "f1_makro": 0.852588054202134,
+        "presisi_negatif": 0.6981470837630325,
+        "recall_negatif": 0.7704621483711454
+      },
+      "rerata_5_putaran": {
+        "f1_makro": 0.852538668363114,
+        "presisi_negatif": 0.6963702142924089,
+        "recall_negatif": 0.7707742639040349,
+        "negatif_terdeteksi": 706.8,
+        "negatif_terlewat": 210.2,
+        "salah_alarm": 308.2,
+        "positif_tepat": 9483.8
+      },
+      "putaran": [
+        {
+          "seed": 2028,
+          "f1_makro": 0.8506532518680096,
+          "presisi_negatif": 0.6918547595682041,
+          "recall_negatif": 0.7688113413304253,
+          "negatif_terdeteksi": 705,
+          "negatif_terlewat": 212,
+          "salah_alarm": 314,
+          "positif_tepat": 9478
+        },
+        {
+          "seed": 2029,
+          "f1_makro": 0.851926720109853,
+          "presisi_negatif": 0.693437806072478,
+          "recall_negatif": 0.772082878953108,
+          "negatif_terdeteksi": 708,
+          "negatif_terlewat": 209,
+          "salah_alarm": 313,
+          "positif_tepat": 9479
+        },
+        {
+          "seed": 2030,
+          "f1_makro": 0.8552780396290884,
+          "presisi_negatif": 0.7007874015748031,
+          "recall_negatif": 0.7764449291166848,
+          "negatif_terdeteksi": 712,
+          "negatif_terlewat": 205,
+          "salah_alarm": 304,
+          "positif_tepat": 9488
+        },
+        {
+          "seed": 2031,
+          "f1_makro": 0.8493105640190326,
+          "presisi_negatif": 0.691699604743083,
+          "recall_negatif": 0.7633587786259542,
+          "negatif_terdeteksi": 700,
+          "negatif_terlewat": 217,
+          "salah_alarm": 312,
+          "positif_tepat": 9480
+        },
+        {
+          "seed": 2032,
+          "f1_makro": 0.8555247661895862,
+          "presisi_negatif": 0.7040714995034757,
+          "recall_negatif": 0.7731733914940022,
+          "negatif_terdeteksi": 709,
+          "negatif_terlewat": 208,
+          "salah_alarm": 298,
+          "positif_tepat": 9494
+        }
+      ]
+    }
+  ]
+}

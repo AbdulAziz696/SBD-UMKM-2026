@@ -1,0 +1,360 @@
+{
+  "f1_latih": 0.8707798308963011,
+  "f1_validasi": 0.8464877704186687,
+  "celah": 0.024292060477632306,
+  "recall_negatif": 0.6503536376530415,
+  "min_f1": 0.8161114438864059,
+  "maks_f1": 0.8875790896039186,
+  "sd_f1": 0.01975361849913224,
+  "min_celah": -0.026809524070180002,
+  "maks_celah": 0.06629221254463702,
+  "di_atas_5_poin": 4,
+  "jumlah_lipatan": 25,
+  "n_latih": 10709,
+  "n_negatif": 917,
+  "cek": {
+    "lokasi_latih": 466,
+    "lokasi_uji": 119,
+    "irisan_lokasi": 0,
+    "irisan_teks_asli": 0,
+    "irisan_teks_normal": 0,
+    "pengulangan_normal": 0,
+    "irisan_nama_tempat": 0,
+    "irisan_vektor_identik": 0,
+    "baris_konflik_sebelum_pemisahan": 231
+  },
+  "akhir": {
+    "f1_latih": 0.8697480074705333,
+    "f1_uji": 0.8624683024047521,
+    "celah": 0.007279705065781128,
+    "recall_negatif": 0.6842105263157895,
+    "wilayah_uji": {
+      "Sarijadi": [
+        227,
+        2438
+      ],
+      "Sukarasa": [
+        1,
+        11
+      ]
+    }
+  },
+  "metode": "MiniLM tetap dan regresi logistik C=3 tanpa bobot kelas. Validasi hanya pada partisi latih, lima pengulangan dengan lima lipatan menurut URL lokasi di kolom source.",
+  "batas": [
+    "F1 makro dan recall dirata-ratakan tanpa bobot antarlipatan. Simpangan baku deskriptif memakai ddof=0.",
+    "Lipatan berulang memakai kembali data. Hasilnya bukan 25 eksperimen independen.",
+    "Lima poin adalah penanda diagnostik dari notebook, bukan ambang baku.",
+    "C dipilih sebelumnya pada data latih yang sama. Evaluasi ini memeriksa sensitivitas pembagian, bukan validasi tersarang.",
+    "Konflik label disaring sebelum pemisahan. Hasil berlaku untuk teks bersih dan dapat terlalu optimistis pada ulasan mentah.",
+    "Lokasi diperkirakan dari URL pencarian. Parafrasa atau beberapa URL untuk usaha yang sama masih mungkin muncul.",
+    "Label mewakili bintang. Kinerja periode baru dan keterwakilan Sukarasa belum teruji memadai."
+  ],
+  "versi": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5"
+  },
+  "putaran": [
+    {
+      "seed": 2028,
+      "f1_gabungan": 0.8489087628411875,
+      "recall_negatif": 0.653217011995638
+    },
+    {
+      "seed": 2029,
+      "f1_gabungan": 0.8444090240912665,
+      "recall_negatif": 0.6444929116684842
+    },
+    {
+      "seed": 2030,
+      "f1_gabungan": 0.848756338550527,
+      "recall_negatif": 0.6553980370774264
+    },
+    {
+      "seed": 2031,
+      "f1_gabungan": 0.8480309383259004,
+      "recall_negatif": 0.6553980370774264
+    },
+    {
+      "seed": 2032,
+      "f1_gabungan": 0.8449927912517582,
+      "recall_negatif": 0.6466739367502726
+    }
+  ],
+  "lipatan": [
+    {
+      "seed": 2028,
+      "lipatan": 1,
+      "n_validasi": 2136,
+      "n_negatif": 181,
+      "lokasi_validasi": 92,
+      "f1_latih": 0.8704742767246898,
+      "f1_validasi": 0.847484265376608,
+      "celah": 0.022990011348081762,
+      "recall_negatif": 0.6243093922651933
+    },
+    {
+      "seed": 2028,
+      "lipatan": 2,
+      "n_validasi": 2162,
+      "n_negatif": 193,
+      "lokasi_validasi": 99,
+      "f1_latih": 0.8605259988266241,
+      "f1_validasi": 0.88592944336523,
+      "celah": -0.02540344453860599,
+      "recall_negatif": 0.7564766839378239
+    },
+    {
+      "seed": 2028,
+      "lipatan": 3,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 86,
+      "f1_latih": 0.8755203301125796,
+      "f1_validasi": 0.8292396582457434,
+      "celah": 0.046280671866836154,
+      "recall_negatif": 0.6243093922651933
+    },
+    {
+      "seed": 2028,
+      "lipatan": 4,
+      "n_validasi": 2139,
+      "n_negatif": 182,
+      "lokasi_validasi": 91,
+      "f1_latih": 0.883898958375865,
+      "f1_validasi": 0.8176067458312279,
+      "celah": 0.06629221254463702,
+      "recall_negatif": 0.5824175824175825
+    },
+    {
+      "seed": 2028,
+      "lipatan": 5,
+      "n_validasi": 2135,
+      "n_negatif": 180,
+      "lokasi_validasi": 98,
+      "f1_latih": 0.8684063934989333,
+      "f1_validasi": 0.8592519860613126,
+      "celah": 0.009154407437620748,
+      "recall_negatif": 0.6722222222222223
+    },
+    {
+      "seed": 2029,
+      "lipatan": 1,
+      "n_validasi": 2138,
+      "n_negatif": 181,
+      "lokasi_validasi": 102,
+      "f1_latih": 0.8654305602373469,
+      "f1_validasi": 0.8418928868839967,
+      "celah": 0.02353767335335022,
+      "recall_negatif": 0.6132596685082873
+    },
+    {
+      "seed": 2029,
+      "lipatan": 2,
+      "n_validasi": 2134,
+      "n_negatif": 181,
+      "lokasi_validasi": 81,
+      "f1_latih": 0.8638182956272915,
+      "f1_validasi": 0.8785249951614923,
+      "celah": -0.014706699534200784,
+      "recall_negatif": 0.7182320441988951
+    },
+    {
+      "seed": 2029,
+      "lipatan": 3,
+      "n_validasi": 2138,
+      "n_negatif": 181,
+      "lokasi_validasi": 94,
+      "f1_latih": 0.876341666323154,
+      "f1_validasi": 0.8161114438864059,
+      "celah": 0.06023022243674814,
+      "recall_negatif": 0.6022099447513812
+    },
+    {
+      "seed": 2029,
+      "lipatan": 4,
+      "n_validasi": 2157,
+      "n_negatif": 191,
+      "lokasi_validasi": 91,
+      "f1_latih": 0.8729320885108008,
+      "f1_validasi": 0.8240373857915346,
+      "celah": 0.048894702719266214,
+      "recall_negatif": 0.612565445026178
+    },
+    {
+      "seed": 2029,
+      "lipatan": 5,
+      "n_validasi": 2142,
+      "n_negatif": 183,
+      "lokasi_validasi": 98,
+      "f1_latih": 0.8699333877365114,
+      "f1_validasi": 0.8616156019345085,
+      "celah": 0.00831778580200293,
+      "recall_negatif": 0.6775956284153005
+    },
+    {
+      "seed": 2030,
+      "lipatan": 1,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 93,
+      "f1_latih": 0.8711064481955821,
+      "f1_validasi": 0.8387487799119346,
+      "celah": 0.0323576682836475,
+      "recall_negatif": 0.6022099447513812
+    },
+    {
+      "seed": 2030,
+      "lipatan": 2,
+      "n_validasi": 2161,
+      "n_negatif": 193,
+      "lokasi_validasi": 100,
+      "f1_latih": 0.8607695655337386,
+      "f1_validasi": 0.8875790896039186,
+      "celah": -0.026809524070180002,
+      "recall_negatif": 0.772020725388601
+    },
+    {
+      "seed": 2030,
+      "lipatan": 3,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 86,
+      "f1_latih": 0.8774378211822551,
+      "f1_validasi": 0.8271175471240191,
+      "celah": 0.050320274058236025,
+      "recall_negatif": 0.6187845303867403
+    },
+    {
+      "seed": 2030,
+      "lipatan": 4,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 96,
+      "f1_latih": 0.8834256961207629,
+      "f1_validasi": 0.823998794139768,
+      "celah": 0.059426901980994984,
+      "recall_negatif": 0.6077348066298343
+    },
+    {
+      "seed": 2030,
+      "lipatan": 5,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 91,
+      "f1_latih": 0.8690747808627455,
+      "f1_validasi": 0.8605273462994387,
+      "celah": 0.008547434563306755,
+      "recall_negatif": 0.6685082872928176
+    },
+    {
+      "seed": 2031,
+      "lipatan": 1,
+      "n_validasi": 2133,
+      "n_negatif": 181,
+      "lokasi_validasi": 91,
+      "f1_latih": 0.8666421098298345,
+      "f1_validasi": 0.8567321329171533,
+      "celah": 0.00990997691268114,
+      "recall_negatif": 0.6685082872928176
+    },
+    {
+      "seed": 2031,
+      "lipatan": 2,
+      "n_validasi": 2141,
+      "n_negatif": 182,
+      "lokasi_validasi": 92,
+      "f1_latih": 0.8669981992745545,
+      "f1_validasi": 0.8442917614527232,
+      "celah": 0.022706437821831238,
+      "recall_negatif": 0.6318681318681318
+    },
+    {
+      "seed": 2031,
+      "lipatan": 3,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 89,
+      "f1_latih": 0.8748399970797947,
+      "f1_validasi": 0.8384936757841785,
+      "celah": 0.0363463212956161,
+      "recall_negatif": 0.6519337016574586
+    },
+    {
+      "seed": 2031,
+      "lipatan": 4,
+      "n_validasi": 2161,
+      "n_negatif": 192,
+      "lokasi_validasi": 98,
+      "f1_latih": 0.8671883317057676,
+      "f1_validasi": 0.857148026221943,
+      "celah": 0.010040305483824619,
+      "recall_negatif": 0.6979166666666666
+    },
+    {
+      "seed": 2031,
+      "lipatan": 5,
+      "n_validasi": 2137,
+      "n_negatif": 181,
+      "lokasi_validasi": 96,
+      "f1_latih": 0.8719170994647923,
+      "f1_validasi": 0.8424747056422369,
+      "celah": 0.029442393822555424,
+      "recall_negatif": 0.6243093922651933
+    },
+    {
+      "seed": 2032,
+      "lipatan": 1,
+      "n_validasi": 2134,
+      "n_negatif": 180,
+      "lokasi_validasi": 94,
+      "f1_latih": 0.8706535052522973,
+      "f1_validasi": 0.8248583851971394,
+      "celah": 0.045795120055157956,
+      "recall_negatif": 0.5833333333333334
+    },
+    {
+      "seed": 2032,
+      "lipatan": 2,
+      "n_validasi": 2138,
+      "n_negatif": 180,
+      "lokasi_validasi": 93,
+      "f1_latih": 0.8685842078317062,
+      "f1_validasi": 0.8641027113750627,
+      "celah": 0.00448149645664353,
+      "recall_negatif": 0.6888888888888889
+    },
+    {
+      "seed": 2032,
+      "lipatan": 3,
+      "n_validasi": 2135,
+      "n_negatif": 183,
+      "lokasi_validasi": 87,
+      "f1_latih": 0.8704755574354945,
+      "f1_validasi": 0.8315745999925752,
+      "celah": 0.038900957442919326,
+      "recall_negatif": 0.6174863387978142
+    },
+    {
+      "seed": 2032,
+      "lipatan": 4,
+      "n_validasi": 2162,
+      "n_negatif": 193,
+      "lokasi_validasi": 99,
+      "f1_latih": 0.8781703399570352,
+      "f1_validasi": 0.8481322369688484,
+      "celah": 0.030038102988186766,
+      "recall_negatif": 0.6787564766839378
+    },
+    {
+      "seed": 2032,
+      "lipatan": 5,
+      "n_validasi": 2140,
+      "n_negatif": 181,
+      "lokasi_validasi": 93,
+      "f1_latih": 0.8649301567073688,
+      "f1_validasi": 0.854720055297719,
+      "celah": 0.010210101409649841,
+      "recall_negatif": 0.6629834254143646
+    }
+  ]
+}

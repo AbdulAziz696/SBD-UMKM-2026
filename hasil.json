@@ -1,0 +1,364 @@
+{
+  "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "versi": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "Sastrawi": "1.0.1",
+    "torch": "2.14.1+cu130",
+    "sentence-transformers": "6.3.0",
+    "bertopic": "0.17.4",
+    "matplotlib": "3.11.2",
+    "ipywidgets": "8.1.9"
+  },
+  "n": 14849,
+  "kolom": 6,
+  "kosong": 0,
+  "duplikat": 566,
+  "rating": {
+    "1": 981,
+    "2": 193,
+    "3": 343,
+    "4": 846,
+    "5": 12486
+  },
+  "median": 10.0,
+  "p90": 34.0,
+  "lolos": 14849,
+  "terhapus_konflik": 231,
+  "unik": 13716,
+  "latih": 10709,
+  "uji": 2677,
+  "kelas": {
+    "Negatif": 1145,
+    "Positif": 12241,
+    "Tengah": 330
+  },
+  "kelas_latih": {
+    "Negatif": 917,
+    "Positif": 9792
+  },
+  "kelas_uji": {
+    "Negatif": 228,
+    "Positif": 2449
+  },
+  "ciri": {
+    "Mayoritas": {
+      "Latih": 0.47763534598560436,
+      "CV": 0.4776362121356539,
+      "SD": 0.0003924936283899661,
+      "Celah": -8.66150049516623e-07
+    },
+    "BoW": {
+      "Latih": 0.9652738538025013,
+      "CV": 0.8549649946484146,
+      "SD": 0.016488952651437756,
+      "Celah": 0.11030885915408672
+    },
+    "TF-IDF": {
+      "Latih": 0.8534092663979554,
+      "CV": 0.7975559566636209,
+      "SD": 0.01433647912324467,
+      "Celah": 0.055853309734334555
+    },
+    "TF-IDF + akar": {
+      "Latih": 0.8563322677836781,
+      "CV": 0.7952433686617529,
+      "SD": 0.015786197011587053,
+      "Celah": 0.061088899121925166
+    },
+    "MiniLM dasar": {
+      "Latih": 0.8541918228631286,
+      "CV": 0.8365017944513793,
+      "SD": 0.009447344588870255,
+      "Celah": 0.01769002841174927
+    },
+    "MiniLM tuning": {
+      "Latih": 0.8717858339372324,
+      "CV": 0.8510929055268202,
+      "SD": 0.010050846704605236,
+      "Celah": 0.02069292841041226
+    }
+  },
+  "uji_model": {
+    "Mayoritas": {
+      "Akurasi": 0.9148300336197236,
+      "Presisi": 0.4574150168098618,
+      "Recall": 0.5,
+      "F1": 0.4777604369879048
+    },
+    "Dasar": {
+      "Akurasi": 0.960776989166978,
+      "Presisi": 0.904665143788072,
+      "Recall": 0.8274125493398665,
+      "F1": 0.8610213571783506
+    },
+    "Tuning": {
+      "Akurasi": 0.960403436682854,
+      "Presisi": 0.8960510443781347,
+      "Recall": 0.8351636543379682,
+      "F1": 0.8624683024047521
+    }
+  },
+  "kelas_model": {
+    "Negatif": {
+      "precision": 0.8210526315789474,
+      "recall": 0.6842105263157895,
+      "f1-score": 0.7464114832535885,
+      "support": 228.0
+    },
+    "Positif": {
+      "precision": 0.971049457177322,
+      "recall": 0.986116782360147,
+      "f1-score": 0.9785251215559158,
+      "support": 2449.0
+    }
+  },
+  "matriks": {
+    "Mayoritas": [
+      [
+        0,
+        228
+      ],
+      [
+        0,
+        2449
+      ]
+    ],
+    "Dasar": [
+      [
+        152,
+        76
+      ],
+      [
+        29,
+        2420
+      ]
+    ],
+    "Tuning": [
+      [
+        156,
+        72
+      ],
+      [
+        34,
+        2415
+      ]
+    ]
+  },
+  "cv": {
+    "lr__C": 3,
+    "lr__class_weight": null
+  },
+  "latih_f1": 0.8697480074705333,
+  "celah": 0.007279705065781128,
+  "delta": 0.0014469452264015414,
+  "interval": [
+    [
+      0.8272631882717415,
+      -0.011777954229006491
+    ],
+    [
+      0.8809444969633515,
+      0.01150264304560672
+    ]
+  ],
+  "diagnosis": "Celah latih dan uji kecil serta F1 melampaui mayoritas. Uji pada periode baru tetap diperlukan.",
+  "silhouette": 0.06844181567430496,
+  "topik": [
+    {
+      "id": 0,
+      "tema": "Rasa dan menu utama",
+      "jumlah": 2412,
+      "kata": [
+        "enak",
+        "ayam",
+        "nasi",
+        "tidak",
+        "makan",
+        "tapi"
+      ],
+      "contoh": "Citra rasa Sunda banget, smua menu enak, mantab",
+      "baris": 12951,
+      "negatif": 201,
+      "tengah": 92,
+      "positif": 2119
+    },
+    {
+      "id": 1,
+      "tema": "Makanan dan suasana",
+      "jumlah": 1927,
+      "kata": [
+        "makanan",
+        "enak",
+        "makanannya",
+        "makanannya enak",
+        "makanan enak",
+        "makan"
+      ],
+      "contoh": "Makanan enak..pelayanan oke..tempat nyaman..",
+      "baris": 6812,
+      "negatif": 15,
+      "tengah": 26,
+      "positif": 1886
+    },
+    {
+      "id": 2,
+      "tema": "Pujian singkat lintas jasa",
+      "jumlah": 1865,
+      "kata": [
+        "mantap",
+        "ngetour",
+        "enak",
+        "seru",
+        "trip",
+        "lagi"
+      ],
+      "contoh": "Enak banget sambelnya nampol",
+      "baris": 13103,
+      "negatif": 57,
+      "tengah": 41,
+      "positif": 1767
+    },
+    {
+      "id": 3,
+      "tema": "Interaksi dengan tenaga kesehatan",
+      "jumlah": 1819,
+      "kata": [
+        "dokter",
+        "dokternya",
+        "baik",
+        "ramah",
+        "gigi",
+        "sangat"
+      ],
+      "contoh": "Dokter yang sangat rekomen.. baik dan sabar. kemudian tempat praktek nya nyaman dan bersih.. thanks Dok...",
+      "baris": 3796,
+      "negatif": 13,
+      "tengah": 3,
+      "positif": 1803
+    },
+    {
+      "id": 4,
+      "tema": "Waktu tunggu dan kendala layanan",
+      "jumlah": 1649,
+      "kata": [
+        "tidak",
+        "lama",
+        "jam",
+        "tapi",
+        "mau",
+        "nunggu"
+      ],
+      "contoh": "sorry banget tapi uda pesen lama bangetttttt ternyata sama kasirnya ga di acc pesenannya, mana uang nya ga balik, kalo balik si mening cabut cari makanan lain:(",
+      "baris": 8459,
+      "negatif": 794,
+      "tengah": 130,
+      "positif": 725
+    },
+    {
+      "id": 5,
+      "tema": "Keramahan petugas",
+      "jumlah": 1529,
+      "kata": [
+        "pelayanan",
+        "pelayanannya",
+        "ramah",
+        "bagus",
+        "sangat",
+        "cepat"
+      ],
+      "contoh": "Bagus,,,,,pelayanan ramah,,,cepat dan memuaskan",
+      "baris": 1205,
+      "negatif": 20,
+      "tengah": 7,
+      "positif": 1502
+    },
+    {
+      "id": 6,
+      "tema": "Kenyamanan tempat",
+      "jumlah": 1260,
+      "kata": [
+        "nyaman",
+        "tempatnya",
+        "tempat",
+        "buat",
+        "bersih",
+        "cozy"
+      ],
+      "contoh": "tempatnya bersih nyaman buat nunggu juga recomend bgttt🤍 …",
+      "baris": 1858,
+      "negatif": 1,
+      "tengah": 8,
+      "positif": 1251
+    },
+    {
+      "id": 7,
+      "tema": "Harga dan kebersihan",
+      "jumlah": 1255,
+      "kata": [
+        "laundry",
+        "murah",
+        "harga",
+        "wangi",
+        "bersih",
+        "harganya"
+      ],
+      "contoh": "Rasanya enak, kemasan rapi & harga terjangkau.",
+      "baris": 8273,
+      "negatif": 44,
+      "tengah": 23,
+      "positif": 1188
+    }
+  ],
+  "demo": [
+    {
+      "teks": "Pesanan saya lama sekali, kasir tidak memberi kabar padahal sudah menunggu hampir satu jam.",
+      "sentimen": "Negatif",
+      "skor": 0.9773703217506409,
+      "topik": "Waktu tunggu dan kendala layanan",
+      "kata": "tidak, lama, jam, tapi, mau"
+    },
+    {
+      "teks": "Hasil jahitan rapi sekali dan petugasnya ramah saat membantu memilih kain.",
+      "sentimen": "Positif",
+      "skor": 0.9817944765090942,
+      "topik": "Harga dan kebersihan",
+      "kata": "laundry, murah, harga, wangi, bersih"
+    },
+    {
+      "teks": "Tempatnya nyaman untuk makan siang, tetapi antrean kasir cukup lama.",
+      "sentimen": "Positif",
+      "skor": 0.9898136258125305,
+      "topik": "Makanan dan suasana",
+      "kata": "makanan, enak, makanannya, makanannya enak, makanan enak"
+    }
+  ],
+  "indikator": [
+    {
+      "bintang": "1–2",
+      "menyebut": 150,
+      "total": 1174,
+      "proporsi": 0.12776831345826234
+    },
+    {
+      "bintang": "4–5",
+      "menyebut": 156,
+      "total": 13332,
+      "proporsi": 0.011701170117011701
+    }
+  ],
+  "fokus": 4,
+  "unit": "lokasi Google Maps",
+  "asli": {
+    "Negatif": 1174,
+    "Positif": 13332,
+    "Tengah": 343
+  },
+  "vocab": {
+    "BoW": 6159,
+    "TF-IDF": 6159,
+    "TF-IDF + akar": 4981,
+    "MiniLM": 384
+  }
+}

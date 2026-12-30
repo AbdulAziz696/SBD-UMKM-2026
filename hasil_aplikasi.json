@@ -1,0 +1,147 @@
+{
+  "acuan": "ISO/IEC 25010:2023",
+  "sumber": "https://www.iso.org/standard/25010",
+  "lingkup": "Pemetaan terbatas oleh tim proyek. Tidak ada skor kepatuhan atau sertifikasi.",
+  "lingkungan": {
+    "python": "3.14.5",
+    "sistem": "Windows",
+    "streamlit": "1.68.0",
+    "torch": "2.14.1+cu130",
+    "omp_threads": 2
+  },
+  "kinerja": {
+    "n": 30,
+    "median_ms": 9.457,
+    "p95_ms": 11.634,
+    "rss_mib": 1464.9,
+    "cpu_s": 0.578,
+    "konsisten": 30,
+    "latensi_ms": [
+      9.6397,
+      9.4953,
+      9.3502,
+      9.1832,
+      8.9539,
+      9.437,
+      9.5199,
+      9.7139,
+      9.0514,
+      9.5784,
+      9.2274,
+      9.177,
+      10.1749,
+      9.4773,
+      10.1667,
+      9.9341,
+      12.3711,
+      11.6299,
+      11.4602,
+      11.6374,
+      9.2155,
+      9.3158,
+      9.3748,
+      9.2045,
+      9.95,
+      9.1655,
+      9.1485,
+      8.9719,
+      9.6629,
+      9.204
+    ],
+    "metode": "CPU, tiga contoh bergiliran, 10 putaran setelah satu pemanasan per contoh. RSS proses di akhir pengukuran. Waktu CPU kumulatif. P95 dengan interpolasi linear."
+  },
+  "uji": {
+    "halaman": 7,
+    "contoh": 3,
+    "ditolak": 4,
+    "reset": 3,
+    "bagian_iso": 5,
+    "teks_baru": 1,
+    "varian_teks": 1,
+    "validasi_kontak": "Email, nama akun dan tautan sintetis dihapus saat normalisasi.",
+    "toleransi_skor": 0.0001,
+    "skor_dinilai": "Sentimen, topik, kata kunci dan selisih absolut skor."
+  },
+  "peramban": [
+    {
+      "mesin": "chromium",
+      "versi": "151.0.7922.34",
+      "lebar": 1366,
+      "tinggi": 900
+    },
+    {
+      "mesin": "chromium",
+      "versi": "151.0.7922.34",
+      "lebar": 390,
+      "tinggi": 844
+    },
+    {
+      "mesin": "firefox",
+      "versi": "153.0",
+      "lebar": 1366,
+      "tinggi": 900
+    },
+    {
+      "mesin": "firefox",
+      "versi": "153.0",
+      "lebar": 390,
+      "tinggi": 844
+    }
+  ],
+  "karakteristik": [
+    {
+      "nama": "Kesesuaian fungsional",
+      "status": "Diuji sebagian",
+      "bukti": "7 halaman terbuka. Sentimen, topik, kata kunci dan skor 3 contoh sesuai dengan ekspor notebook dengan toleransi skor 0,0001.",
+      "batas": "Kecocokan memeriksa integrasi. Ketepatan label memerlukan penilaian terpisah."
+    },
+    {
+      "nama": "Efisiensi kinerja",
+      "status": "Diuji sebagian",
+      "bukti": "30 inferensi CPU setelah pemanasan. Waktu, penggunaan CPU dan memori proses tercatat.",
+      "batas": "Waktu respons browser, beban serentak dan puncak memori belum diukur."
+    },
+    {
+      "nama": "Kompatibilitas",
+      "status": "Diuji sebagian",
+      "bukti": "4 kombinasi mesin peramban dan ukuran layar membuka Mutu ISO, mengubah jumlah kelompok dan membuka bagian Aplikasi.",
+      "batas": "Belum ada pengujian di perangkat fisik lain atau pengujian koeksistensi dengan sistem eksternal."
+    },
+    {
+      "nama": "Kemampuan interaksi",
+      "status": "Diuji sebagian",
+      "bukti": "Tombol Bersihkan menghapus masukan dan prediksi pada 3 percobaan. Kelima bagian evaluasi dapat dipilih.",
+      "batas": "Kemudahan pakai dan aksesibilitas perlu ditinjau oleh pengguna yang beragam."
+    },
+    {
+      "nama": "Keandalan",
+      "status": "Diuji sebagian",
+      "bukti": "30 dari 30 prediksi berulang konsisten dan masukan tanpa isi menerima peringatan.",
+      "batas": "Ketahanan jangka panjang, ketersediaan layanan dan pemulihan dari gangguan belum diuji."
+    },
+    {
+      "nama": "Keamanan",
+      "status": "Diuji sebagian",
+      "bukti": "4 masukan tanpa isi yang dapat dianalisis ditolak. Email, nama akun dan tautan sintetis dihapus saat normalisasi.",
+      "batas": "Cakupan hanya validasi masukan. Teks asli tetap ada di sesi. Hindari data pribadi. Belum ada audit keamanan."
+    },
+    {
+      "nama": "Kemudahan pemeliharaan",
+      "status": "Bukti pendukung",
+      "bukti": "Skrip terpisah menjalankan ulang pengujian dan membandingkan keluaran aplikasi dengan arsip notebook.",
+      "batas": "Kemudahan perubahan kode dan waktu perbaikan belum diukur."
+    },
+    {
+      "nama": "Fleksibilitas",
+      "status": "Bukti pendukung",
+      "bukti": "Aplikasi menerima satu teks di luar korpus dan menghasilkan label dan skor konsisten pada variasi kapital dan spasi.",
+      "batas": "Uji ini belum menilai migrasi sistem, pergantian model, atau penggunaan korpus lain."
+    },
+    {
+      "nama": "Keselamatan",
+      "status": "Diuji sebagian",
+      "bukti": "Peringatan agar pengguna memeriksa konteks sebelum membuat keputusan usaha muncul pada ketiga prediksi.",
+      "batas": "Efektivitas pencegahan salah tafsir dan dampak rekomendasi belum diuji di lapangan."
+    }
+  ]
+}

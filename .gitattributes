@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.csv -text whitespace=cr-at-eol
+*.md whitespace=-blank-at-eol
+*.ipynb -text
+*.npz binary
+*.npy binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.glb binary
+*.pdf binary

@@ -1,0 +1,203 @@
+{
+  "utama": {
+    "k": 8,
+    "silhouette": 0.06844181567430496,
+    "davies_bouldin": 3.001014032363137,
+    "calinski_harabasz": 686.4877300404607,
+    "ari": 0.9874579170221233,
+    "ari_per_pasangan": [
+      0.9871038024310517,
+      0.9844468713907577,
+      0.9908230772445604
+    ],
+    "c_v": 0.6700126958678734,
+    "diversity": 0.8333333333333334,
+    "istilah_unik": 40,
+    "total_istilah": 48
+  },
+  "kandidat": [
+    {
+      "k": 6,
+      "silhouette": 0.0763368159532547,
+      "davies_bouldin": 2.8854473780827514,
+      "calinski_harabasz": 826.9667779440756,
+      "ari": 0.9989977649624525,
+      "ari_per_pasangan": [
+        0.9994434773390651,
+        0.9989016979555575,
+        0.9986481195927347
+      ]
+    },
+    {
+      "k": 8,
+      "silhouette": 0.06844181567430496,
+      "davies_bouldin": 3.001014032363137,
+      "calinski_harabasz": 686.4877300404607,
+      "ari": 0.9874579170221233,
+      "ari_per_pasangan": [
+        0.9871038024310517,
+        0.9844468713907577,
+        0.9908230772445604
+      ]
+    },
+    {
+      "k": 10,
+      "silhouette": 0.06982196867465973,
+      "davies_bouldin": 2.78340285817112,
+      "calinski_harabasz": 590.3605598045901,
+      "ari": 0.8431422355310462,
+      "ari_per_pasangan": [
+        0.9827559983340608,
+        0.7734688716473561,
+        0.7732018366117219
+      ]
+    }
+  ],
+  "per_topik": [
+    {
+      "id": 0,
+      "tema": "Rasa dan menu utama",
+      "jumlah": 2412,
+      "c_v": 0.7064368159120393,
+      "kata": [
+        "enak",
+        "ayam",
+        "nasi",
+        "tidak",
+        "makan",
+        "tapi"
+      ]
+    },
+    {
+      "id": 1,
+      "tema": "Makanan dan suasana",
+      "jumlah": 1927,
+      "c_v": 0.6050946094329607,
+      "kata": [
+        "makanan",
+        "enak",
+        "makanannya",
+        "makanannya enak",
+        "makanan enak",
+        "makan"
+      ]
+    },
+    {
+      "id": 2,
+      "tema": "Pujian singkat lintas jasa",
+      "jumlah": 1865,
+      "c_v": 0.5568098496253807,
+      "kata": [
+        "mantap",
+        "ngetour",
+        "enak",
+        "seru",
+        "trip",
+        "lagi"
+      ]
+    },
+    {
+      "id": 3,
+      "tema": "Interaksi dengan tenaga kesehatan",
+      "jumlah": 1819,
+      "c_v": 0.805479676559584,
+      "kata": [
+        "dokter",
+        "dokternya",
+        "baik",
+        "ramah",
+        "gigi",
+        "sangat"
+      ]
+    },
+    {
+      "id": 4,
+      "tema": "Waktu tunggu dan kendala layanan",
+      "jumlah": 1649,
+      "c_v": 0.7984443629684007,
+      "kata": [
+        "tidak",
+        "lama",
+        "jam",
+        "tapi",
+        "mau",
+        "nunggu"
+      ]
+    },
+    {
+      "id": 5,
+      "tema": "Keramahan petugas",
+      "jumlah": 1529,
+      "c_v": 0.6582806096818566,
+      "kata": [
+        "pelayanan",
+        "pelayanannya",
+        "ramah",
+        "bagus",
+        "sangat",
+        "cepat"
+      ]
+    },
+    {
+      "id": 6,
+      "tema": "Kenyamanan tempat",
+      "jumlah": 1260,
+      "c_v": 0.6607229528284763,
+      "kata": [
+        "nyaman",
+        "tempatnya",
+        "tempat",
+        "buat",
+        "bersih",
+        "cozy"
+      ]
+    },
+    {
+      "id": 7,
+      "tema": "Harga dan kebersihan",
+      "jumlah": 1255,
+      "c_v": 0.5688326899342885,
+      "kata": [
+        "laundry",
+        "murah",
+        "harga",
+        "wangi",
+        "bersih",
+        "harganya"
+      ]
+    }
+  ],
+  "sampel_silhouette": 2000,
+  "n": 13716,
+  "seed": [
+    2026,
+    2027,
+    2028
+  ],
+  "n_init": 10,
+  "manual": {
+    "sampel": 80,
+    "status": "Belum dinilai",
+    "berkas": "lembar_topik.csv",
+    "petunjuk": "Dua penilai memakai salinan terpisah. Baca hanya text di reviews.csv pada nomor rekaman mulai 1, tanpa judul kolom. Isi 1 jika tema mewakili isi utama, 0 jika tidak, atau ragu jika ambigu, disertai alasan singkat. Bandingkan kesepakatan awal, laporkan proporsi sesuai dan ragu per topik, lalu bahas perbedaan. Sepuluh teks acak per topik tidak mewakili proporsi alami setiap topik. Lembar ini tidak dinilai otomatis."
+  },
+  "versi": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5"
+  },
+  "verifikasi": {
+    "kode_vektor": "aa68a2869209cdf51d71347b6ec4e83e0a394e6f08a26c186faf6149f44b3103",
+    "topik_cocok_dengan_pusat": 13716
+  },
+  "metode": {
+    "ruang": "Vektor MiniLM 384 dimensi milik 13.716 ulasan bersih, termasuk bintang 3.",
+    "kandidat": "Seed 2026 untuk geometri. Pada k=8 digunakan label BERTopic tersimpan. Kandidat lain hanya mengulang tahap K-Means pada vektor yang sama.",
+    "silhouette": "Sampel acak identik untuk tiap k, jarak Euclidean. Lebih tinggi lebih baik.",
+    "davies_bouldin": "Seluruh korpus. Lebih rendah lebih baik.",
+    "calinski_harabasz": "Seluruh korpus. Lebih tinggi lebih baik pada data yang sama.",
+    "ari": "Rata-rata Adjusted Rand Index dari tiga pasang seed dalam urutan 2026–2027, 2026–2028, 2027–2028. Nilai 1 berarti partisi identik.",
+    "c_v": "Enam istilah teratas untuk setiap topik. Satu jendela per ulasan. Rata-rata kosinus vektor NPMI tiap istilah terhadap vektor gabungan topik, kemudian rata-rata antartopik tanpa bobot. Bigram dihitung sebagai satu istilah.",
+    "diversity": "Banyaknya istilah berbeda dibagi 48 posisi dalam delapan daftar.",
+    "batas": "Ukuran dipilih tim untuk evaluasi yang merujuk ISO/IEC 25059:2023 dan ISO/IEC TS 25058:2024. Tidak ada ambang kelulusan ISO yang digunakan. Kesesuaian nama topik memerlukan pembacaan independen."
+  }
+}
