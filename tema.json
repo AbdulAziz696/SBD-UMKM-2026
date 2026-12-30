@@ -1,0 +1,46 @@
+{
+  "nama": "01_umkm_sarijadi_sukarasa",
+  "judul": "UMKM Sarijadi dan Sukarasa",
+  "cover": "Ulasan UMKM di\nSarijadi dan\nSukarasa",
+  "warna": "#10634D",
+  "sumber": "Google Maps dan arsip Capstone 2",
+  "url": "https://www.google.com/maps/",
+  "waktu": "15 Des 2022 hingga 14 Des 2026 (perkiraan)",
+  "asal": "Kelompok mencocokkan ulasan dengan data mentah dan daftar lokasi Capstone. Dari 42.932 catatan awal, 14.973 teks lolos filter proyek. Sebanyak 14.849 memiliki bintang dan tanggal. Aplikasi menampilkan salinan tanpa URL lokasi. Deretan angka panjang disamarkan.",
+  "batas": "Sarijadi menyumbang 14.766 ulasan, sedangkan Sukarasa hanya 83. Basis 609 tempat juga memuat rumah sakit dan apotek. Status UMKM perlu verifikasi per lokasi. Hindari pemeringkatan kelurahan.",
+  "aspek": "waktu tunggu",
+  "regex": "\\b(?:menunggu|nunggu|tunggu)(?:nya)?\\b",
+  "aksi": "Catat waktu dari pesanan masuk hingga selesai pada jam sibuk. Uji pemberian estimasi kepada pelanggan.",
+  "ukur": "Pilih usaha sejenis yang sudah terverifikasi di kedua kelurahan. Bandingkan median waktu tunggu per jam sebelum dan sesudah uji coba. Tambah sampel Sukarasa sebelum menilai peluang usaha.",
+  "contoh": [
+    "Pesanan saya lama sekali, kasir tidak memberi kabar padahal sudah menunggu hampir satu jam.",
+    "Hasil jahitan rapi sekali dan petugasnya ramah saat membantu memilih kain.",
+    "Tempatnya nyaman untuk makan siang, tetapi antrean kasir cukup lama."
+  ],
+  "topik": [
+    "Rasa dan menu utama",
+    "Makanan dan suasana",
+    "Pujian singkat lintas jasa",
+    "Interaksi dengan tenaga kesehatan",
+    "Waktu tunggu dan kendala layanan",
+    "Keramahan petugas",
+    "Kenyamanan tempat",
+    "Harga dan kebersihan"
+  ],
+  "pilihan": [
+    1,
+    1,
+    0,
+    0,
+    3,
+    3,
+    1,
+    0
+  ],
+  "fokus": 4,
+  "nomor": 1,
+  "unit": "lokasi Google Maps",
+  "kelompok": "Kelompok 2 · Statistika Big Data 2026",
+  "capstone": "Sistem Cerdas Rekomendasi Peluang Bisnis dan Evaluasi UMKM Berbasis Clustering dan Analisis Sentimen Ulasan Google Maps di Kelurahan Sarijadi dan Sukarasa, Kota Bandung",
+  "dosen": "Fatia Amalia Maresti, S.Si., M.Si."
+}
